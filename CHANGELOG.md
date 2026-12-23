@@ -3,7 +3,7 @@
 All notable changes to this module are documented here — and shown in the
 dashboard "Changelog" tab (source: `scripts/data/changelog.mjs`, keep both in sync).
 
-## [0.2.0] — Unreleased
+## [0.2.0] — 2026-12-23
 
 - Added opening combos: per-character prepared move sequences, editable in the Combat tab
 - Added bonus-action conflict hint: economy pips show how many options compete for each slot
@@ -16,17 +16,17 @@ dashboard "Changelog" tab (source: `scripts/data/changelog.mjs`, keep both in sy
 - Added Token HUD button and actor sidebar context-menu entry to open the dashboard
 - Fixed buttons overflowing their fixed height (icons misaligned in common actions)
 
-## [0.1.5] — 2025-12-23
+## [0.1.5] — 2026-12-23
 
 - Fixed Font Awesome icons missing in window header controls
 - Release workflow fixes: stable manifest URL, changelog-safe version patch
 
-## [0.1.1] — 2025-12-23
+## [0.1.1] — 2026-12-23
 
 - Added dashboard theme setting (auto/dark/light)
 - Added project URL to the module manifest
 
-## [0.1.0] — 2025-12-23
+## [0.1.0] — 2026-12-23
 
 - Initial release: floating per-player dashboard for D&D 5e
 - Combat overview: initiative order, action economy tracker, death saves

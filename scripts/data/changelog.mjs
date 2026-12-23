@@ -8,7 +8,7 @@ import { MODULE_ID } from "../constants.mjs";
 export const CHANGELOG = [
   {
     version: "0.2.0",
-    date: "Unreleased",
+    date: "2026-12-23",
     changes: [
       "Added opening combos: per-character prepared move sequences, editable in the Combat tab",
       "Added bonus-action conflict hint: economy pips show how many options compete for each slot",
@@ -24,7 +24,7 @@ export const CHANGELOG = [
   },
   {
     version: "0.1.5",
-    date: "2025-12-23",
+    date: "2026-12-23",
     changes: [
       "Fixed Font Awesome icons missing in window header controls",
       "Release workflow fixes: stable manifest URL, changelog-safe version patch"
@@ -32,7 +32,7 @@ export const CHANGELOG = [
   },
   {
     version: "0.1.1",
-    date: "2025-12-23",
+    date: "2026-12-23",
     changes: [
       "Added dashboard theme setting (auto/dark/light)",
       "Added project URL to the module manifest"
@@ -40,7 +40,7 @@ export const CHANGELOG = [
   },
   {
     version: "0.1.0",
-    date: "2025-12-23",
+    date: "2026-12-23",
     changes: [
       "Initial release: floating per-player dashboard for D&D 5e",
       "Combat overview: initiative order, action economy tracker, death saves",

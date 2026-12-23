@@ -3,6 +3,10 @@
   "title": "Player Dashboard",
   "description": "An interactive, clickable dashboard for D&D 5e players: combat overview, attacks, spells, rolls and resources, all at hand.",
   "version": "0.1.2",
+  "manifest": "https://github.com/mateferrox/module-foundry-dashboard-player/releases/latest/download/module.json",
+  "readme": "https://github.com/mateferrox/module-foundry-dashboard-player/blob/main/README.md",
+  "changelog": "https://github.com/mateferrox/module-foundry-dashboard-player/blob/main/CHANGELOG.md",
+  "bugs": "https://github.com/mateferrox/module-foundry-dashboard-player/issues",
   "authors": [
     {
       "name": "Matteo Ferron",
