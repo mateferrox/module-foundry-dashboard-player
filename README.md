@@ -37,6 +37,7 @@ Tutte le azioni passano per l'API di dnd5e (`activity.use()`, `actor.rollSkill()
 
 - Pulsante **Cruscotto** (icona a tachimetro) nei controlli dei token della scena.
 - **Click destro su un token** → pulsante in alto nel Token HUD.
+- **Scheda del personaggio** → pulsante (icona a tachimetro) nell'intestazione della finestra.
 - **Click destro su un personaggio** nella barra laterale degli Attori → *Apri il Cruscotto*.
 - Pulsante nella barra del Combat Tracker.
 - Scorciatoia **Shift+D** (modificabile in *Configura Controlli*).

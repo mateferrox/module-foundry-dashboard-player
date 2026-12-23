@@ -404,5 +404,22 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
         }
       });
     });
+
+    // Dashboard button in the character sheet window header.
+    Hooks.on("renderApplicationV2", (app, element) => {
+      const actor = app.document;
+      if ( !(actor instanceof Actor) || actor.type !== "character" ) return;
+      if ( !game.user.isGM && !actor.isOwner ) return;
+      const header = element.querySelector(".window-header");
+      if ( !header || header.querySelector(".pd-sheet-button") ) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "header-control icon fa-solid fa-gauge-high pd-sheet-button";
+      const label = game.i18n.localize("PLAYERDASH.Open");
+      button.dataset.tooltip = label;
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", () => this.open({ actor }));
+      header.insertBefore(button, header.querySelector(".close") ?? null);
+    });
   }
 }

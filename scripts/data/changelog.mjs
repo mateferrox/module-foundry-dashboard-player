@@ -17,6 +17,8 @@ export const CHANGELOG = [
       "Added panel API: other modules can register dashboard tabs via api.registerPanel()",
       "Added tablet mode: near-fullscreen, map-free layout via header button or client setting",
       "Added this Changelog tab",
+      "Added dashboard button to the character sheet window header",
+      "Added Token HUD button and actor sidebar context-menu entry to open the dashboard",
       "Fixed buttons overflowing their fixed height (icons misaligned in common actions)"
     ]
   },
