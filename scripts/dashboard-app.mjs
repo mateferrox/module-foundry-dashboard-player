@@ -39,10 +39,11 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     return this.#instance;
   }
 
-  static async open({ tab }={}) {
+  static async open({ tab, actor }={}) {
     this.#instance ??= new this();
     const app = this.#instance;
     app.refreshActor({ render: false });
+    if ( actor instanceof Actor ) app.actor = actor;
     if ( tab ) app.tabGroups.primary = tab;
     await app.render({ force: true });
     return app;
@@ -370,6 +371,38 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     Hooks.on("dnd5e.postUseActivity", activity => {
       const a = app();
       if ( a?.isShown(activity.actor) ) a.markEconomy(activity.activation?.type);
+    });
+
+    // Token HUD (right-click on a token): dashboard button at the top of the HUD.
+    Hooks.on("renderTokenHUD", (hud, html) => {
+      const actor = hud.document?.actor;
+      if ( !actor || (!actor.isOwner && !game.user.isGM) ) return;
+      const col = html.querySelector(".col.middle");
+      if ( !col || col.querySelector(".pd-hud-button") ) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "control-icon pd-hud-button";
+      button.dataset.tooltip = localize("PLAYERDASH.Open");
+      button.setAttribute("aria-label", localize("PLAYERDASH.Open"));
+      button.innerHTML = '<i class="fa-solid fa-gauge-high" inert></i>';
+      button.addEventListener("click", () => this.open({ actor }));
+      col.prepend(button);
+    });
+
+    // Actors sidebar context menu (right-click on a character).
+    Hooks.on("getActorContextOptions", (directory, options) => {
+      options.push({
+        label: "PLAYERDASH.Open",
+        icon: "fa-solid fa-gauge-high",
+        visible: li => {
+          const actor = game.actors.get(li.dataset.entryId);
+          return !!actor && (game.user.isGM || actor.isOwner);
+        },
+        onClick: (event, li) => {
+          const actor = game.actors.get(li.dataset.entryId);
+          if ( actor ) this.open({ actor });
+        }
+      });
     });
   }
 }

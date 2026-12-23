@@ -36,9 +36,11 @@ Tutte le azioni passano per l'API di dnd5e (`activity.use()`, `actor.rollSkill()
 ## Apertura
 
 - Pulsante **Cruscotto** (icona a tachimetro) nei controlli dei token della scena.
+- **Click destro su un token** → pulsante in alto nel Token HUD.
+- **Click destro su un personaggio** nella barra laterale degli Attori → *Apri il Cruscotto*.
 - Pulsante nella barra del Combat Tracker.
 - Scorciatoia **Shift+D** (modificabile in *Configura Controlli*).
-- Macro: `game.modules.get("dashboard-player").api.open()`. Accetta anche `{ tab: "combat" | "actions" | "spells" | "rolls" }`. Sono disponibili anche `toggle()` e `close()`.
+- Macro: `game.modules.get("dashboard-player").api.open()`. Accetta `{ tab: "combat" | "actions" | "spells" | "rolls" | "changelog" }` e `{ actor }` per mostrare un personaggio specifico (utile al GM). Sono disponibili anche `toggle()` e `close()`.
 
 ## Impostazioni (per client)
 
