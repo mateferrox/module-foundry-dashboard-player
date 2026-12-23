@@ -1,0 +1,139 @@
+<section class="tab pd-panel pd-rolls {{tab.cssClass}}" data-group="primary" data-tab="rolls">
+  {{#if actor}}
+
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.Abilities"}}</h3>
+    <div class="pd-abilities">
+      {{#each rolls.abilities}}
+      <div class="pd-ability" data-tooltip="{{label}}">
+        <span class="pd-ability-abbr">{{abbr}}</span>
+        <span class="pd-ability-score">{{value}}</span>
+        <button type="button" class="pd-ability-roll" data-action="rollAbility" data-ability="{{key}}"
+                aria-label="{{pdLocalize "PLAYERDASH.Rolls.Check" name=label}}">
+          <small>{{pdLocalize "PLAYERDASH.Rolls.CheckShort"}}</small> {{mod}}
+        </button>
+        <button type="button" class="pd-ability-roll {{#if saveProficient}}is-proficient{{/if}}" data-action="rollSave"
+                data-ability="{{key}}" aria-label="{{pdLocalize "PLAYERDASH.Rolls.Save" name=label}}">
+          <small>{{pdLocalize "PLAYERDASH.Rolls.SaveShort"}}</small> {{save}}
+        </button>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.Skills"}}</h3>
+    <ul class="pd-skills">
+      {{#each rolls.skills}}
+      <li>
+        <button type="button" class="pd-skill" data-action="rollSkill" data-skill="{{key}}"
+                data-tooltip="{{pdLocalize "PLAYERDASH.Rolls.Passive" value=passive}}">
+          <span class="pd-prof pd-prof-{{prof}}" aria-hidden="true"></span>
+          <span class="pd-skill-name">{{label}} <small>{{ability}}</small></span>
+          <span class="pd-skill-total">{{total}}</span>
+        </button>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+
+  {{#if rolls.tools.length}}
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.Tools"}}</h3>
+    <ul class="pd-skills">
+      {{#each rolls.tools}}
+      <li>
+        <button type="button" class="pd-skill" data-action="rollTool" data-tool="{{key}}">
+          <span class="pd-prof pd-prof-{{prof}}" aria-hidden="true"></span>
+          <span class="pd-skill-name">{{label}}</span>
+          <span class="pd-skill-total">{{total}}</span>
+        </button>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/if}}
+
+  {{#if rolls.resources.length}}
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.Resources"}}</h3>
+    <ul class="pd-list">
+      {{#each rolls.resources}}
+      <li class="pd-entry pd-resource" data-item-id="{{itemId}}">
+        <img src="{{img}}" alt="" class="pd-entry-img">
+        <span class="pd-entry-text">
+          <span class="pd-entry-name">{{name}}</span>
+          {{#if recovery}}<span class="pd-entry-meta"><span class="pd-tag">{{recovery}}</span></span>{{/if}}
+        </span>
+        <span class="pd-stepper">
+          <button type="button" class="pd-icon-button" data-action="adjustUses" data-delta="-1"
+                  aria-label="{{pdLocalize "PLAYERDASH.Rolls.Spend"}}" {{#if uses.empty}}disabled{{/if}}><i class="fa-solid fa-minus" inert></i></button>
+          <span class="pd-uses {{#if uses.empty}}is-empty{{/if}}">{{uses.value}}/{{uses.max}}</span>
+          <button type="button" class="pd-icon-button" data-action="adjustUses" data-delta="1"
+                  aria-label="{{pdLocalize "PLAYERDASH.Rolls.Recover"}}"><i class="fa-solid fa-plus" inert></i></button>
+        </span>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/if}}
+
+  {{#if rolls.consumables.length}}
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.Consumables"}}</h3>
+    <ul class="pd-list">
+      {{#each rolls.consumables}}
+      <li class="pd-entry {{#unless usable}}is-unavailable{{/unless}}" data-item-id="{{itemId}}">
+        <button type="button" class="pd-entry-main" data-action="useItem" {{#unless usable}}disabled{{/unless}}>
+          <img src="{{img}}" alt="" class="pd-entry-img">
+          <span class="pd-entry-text"><span class="pd-entry-name">{{name}}</span></span>
+          {{#if uses}}<span class="pd-uses {{#if uses.empty}}is-empty{{/if}}">{{uses.value}}/{{uses.max}}</span>{{/if}}
+          <span class="pd-uses {{#unless quantity}}is-empty{{/unless}}">×{{quantity}}</span>
+        </button>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/if}}
+
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.Rest"}}</h3>
+    <div class="pd-rest">
+      {{#if rolls.hitDice}}
+      <div class="pd-hit-dice">
+        <span>{{pdLocalize "PLAYERDASH.Rolls.HitDice"}} {{rolls.hitDice.value}}/{{rolls.hitDice.max}}</span>
+        {{#each rolls.hitDice.bySize}}
+        <button type="button" class="pd-chip" data-action="rollHitDie" data-denomination="{{denomination}}" {{#if disabled}}disabled{{/if}}>
+          <i class="fa-solid fa-dice" inert></i> {{denomination}} ×{{count}}
+        </button>
+        {{/each}}
+      </div>
+      {{/if}}
+      {{#if rolls.canRest}}
+      <div class="pd-rest-buttons">
+        <button type="button" class="pd-button" data-action="shortRest">
+          <i class="fa-solid fa-mug-hot" inert></i> {{pdLocalize "PLAYERDASH.Rolls.ShortRest"}}
+        </button>
+        <button type="button" class="pd-button" data-action="longRest">
+          <i class="fa-solid fa-campground" inert></i> {{pdLocalize "PLAYERDASH.Rolls.LongRest"}}
+        </button>
+      </div>
+      {{/if}}
+    </div>
+  </section>
+
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.Conditions"}}</h3>
+    <div class="pd-conditions">
+      {{#each rolls.conditions}}
+      <button type="button" class="pd-condition {{#if active}}is-active{{/if}}" data-action="toggleCondition"
+              data-condition-id="{{id}}" aria-pressed="{{active}}" data-tooltip="{{name}}">
+        <img src="{{img}}" alt="">
+        <span>{{name}}</span>
+      </button>
+      {{/each}}
+    </div>
+  </section>
+
+  {{/if}}
+</section>

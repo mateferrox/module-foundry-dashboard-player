@@ -1,0 +1,152 @@
+{
+  "PLAYERDASH": {
+    "Title": "Cruscotto del Giocatore",
+    "Open": "Apri il Cruscotto del Giocatore",
+    "Settings": {
+      "Language": {
+        "Name": "Lingua del cruscotto",
+        "Hint": "Lingua usata dall'interfaccia del cruscotto. \"Automatica\" segue la lingua di Foundry. I termini del sistema D&D 5e (abilità, condizioni…) seguono sempre la lingua di Foundry.",
+        "Auto": "Automatica (lingua di Foundry)"
+      },
+      "AutoOpen": {
+        "Name": "Apri al mio turno",
+        "Hint": "Apre automaticamente il cruscotto sulla scheda Combattimento quando inizia il turno del tuo personaggio."
+      },
+      "RememberPosition": {
+        "Name": "Ricorda posizione finestra",
+        "Hint": "Riapre il cruscotto dove l'avevi lasciato, con le stesse dimensioni."
+      }
+    },
+    "Keybinding": {
+      "Open": "Apri/chiudi il Cruscotto del Giocatore",
+      "OpenHint": "Apre o chiude il cruscotto del tuo personaggio."
+    },
+    "Warn": {
+      "NotOwner": "Non possiedi questo personaggio.",
+      "NoToken": "Nessun token di questo personaggio nella scena corrente."
+    },
+    "Tabs": {
+      "Label": "Sezioni del cruscotto",
+      "combat": "Combattimento",
+      "actions": "Azioni",
+      "spells": "Incantesimi",
+      "rolls": "Tiri"
+    },
+    "Header": {
+      "PanToToken": "Seleziona e centra il tuo token",
+      "OpenSheet": "Apri la scheda del personaggio",
+      "HP": "Punti Ferita",
+      "AC": "Classe Armatura",
+      "Speed": "Velocità",
+      "Initiative": "Iniziativa",
+      "Inspiration": "Ispirazione Eroica"
+    },
+    "Empty": {
+      "GM": "Seleziona un token per mostrarne il cruscotto.",
+      "Player": "Nessun personaggio assegnato. Chiedi al GM di assegnarti un personaggio nella configurazione utente."
+    },
+    "Combat": {
+      "Health": {
+        "Unharmed": "Illeso",
+        "Injured": "Ferito",
+        "Bloodied": "Gravemente ferito",
+        "Down": "A terra"
+      },
+      "DeathSaves": "Tiri Salvezza contro Morte",
+      "Successes": "Successi",
+      "Failures": "Fallimenti",
+      "RollDeathSave": "Tira TS contro Morte",
+      "Round": "Round {round}",
+      "YourTurn": "È il tuo turno!",
+      "TurnOf": "Turno di {name}",
+      "InProgress": "Combattimento in corso",
+      "NotStarted": "Combattimento non ancora iniziato",
+      "RollInitiative": "Tira Iniziativa",
+      "EndTurn": "Fine Turno",
+      "NoCombat": "Nessun combattimento attivo."
+    },
+    "Economy": {
+      "Label": "Economia delle azioni per questo turno",
+      "action": "Azione",
+      "bonus": "Azione Bonus",
+      "reaction": "Reazione",
+      "other": "Altro",
+      "Used": "Usata: clicca per segnarla disponibile",
+      "Available": "Disponibile: clicca per segnarla usata"
+    },
+    "Filters": {
+      "Label": "Filtri",
+      "Equipped": "Solo equipaggiati",
+      "Available": "Utilizzabili ora",
+      "Unprepared": "Mostra non preparati"
+    },
+    "Hints": {
+      "ShiftClick": "Shift+clic: salta la finestra · Clic destro: apri oggetto"
+    },
+    "Actions": {
+      "Post": "Mostra in chat",
+      "None": "Nessun oggetto o privilegio utilizzabile."
+    },
+    "Common": {
+      "Title": "Azioni Comuni",
+      "dash": {
+        "Label": "Scatto",
+        "Hint": "Ottieni movimento extra pari alla tua Velocità per il turno corrente."
+      },
+      "disengage": {
+        "Label": "Disimpegno",
+        "Hint": "Il tuo movimento non provoca Attacchi di Opportunità per il resto del turno."
+      },
+      "dodge": {
+        "Label": "Schivata",
+        "Hint": "Fino all'inizio del tuo prossimo turno, i tiri per colpirti hanno Svantaggio e i tuoi tiri salvezza su Destrezza hanno Vantaggio."
+      },
+      "help": {
+        "Label": "Aiuto",
+        "Hint": "Assisti un alleato in una prova di caratteristica o distrai un nemico a portata per dare Vantaggio al prossimo attacco di un alleato."
+      },
+      "hide": {
+        "Label": "Nascondersi",
+        "Hint": "Effettua una prova di Destrezza (Furtività) per nasconderti."
+      },
+      "search": {
+        "Label": "Cercare",
+        "Hint": "Effettua una prova di Saggezza (Percezione) per notare qualcosa."
+      },
+      "ready": {
+        "Label": "Preparare",
+        "Hint": "Prepara un'azione da compiere come Reazione in risposta a un innesco da te definito."
+      }
+    },
+    "Spells": {
+      "Concentrating": "Concentrazione su: {name}",
+      "EndConcentration": "Interrompi concentrazione",
+      "Concentration": "Concentrazione",
+      "Ritual": "Rituale",
+      "DC": "CD",
+      "Attack": "Bonus di attacco con incantesimi",
+      "SpendSlot": "Spendi slot",
+      "RestoreSlot": "Recupera slot",
+      "None": "Questo personaggio non ha incantesimi."
+    },
+    "Rolls": {
+      "Abilities": "Caratteristiche",
+      "Check": "Prova di {name}",
+      "CheckShort": "Prova",
+      "Save": "Tiro salvezza su {name}",
+      "SaveShort": "TS",
+      "Skills": "Abilità",
+      "Passive": "Passiva: {value}",
+      "Tools": "Strumenti",
+      "Resources": "Risorse e Usi Limitati",
+      "Spend": "Spendi un uso",
+      "Recover": "Recupera un uso",
+      "Consumables": "Consumabili",
+      "Rest": "Riposo e Recupero",
+      "HitDice": "Dadi Vita",
+      "ShortRest": "Riposo Breve",
+      "LongRest": "Riposo Lungo",
+      "Conditions": "Condizioni"
+    }
+  }
+}

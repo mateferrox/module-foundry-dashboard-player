@@ -1,0 +1,79 @@
+<section class="tab pd-panel pd-spells {{tab.cssClass}}" data-group="primary" data-tab="spells">
+  {{#if actor}}
+  {{#if spells.hasSpells}}
+  <div class="pd-spell-stats">
+    {{#if spells.ability}}<span class="pd-tag">{{spells.ability}}</span>{{/if}}
+    <span class="pd-tag" data-tooltip="{{pdLocalize "PLAYERDASH.Spells.DC"}}"><i class="fa-solid fa-shield-virus" inert></i> {{pdLocalize "PLAYERDASH.Spells.DC"}} {{spells.dc}}</span>
+    <span class="pd-tag" data-tooltip="{{pdLocalize "PLAYERDASH.Spells.Attack"}}"><i class="fa-solid fa-crosshairs" inert></i> {{spells.attack}}</span>
+    {{#if spells.concentration}}
+    <button type="button" class="pd-chip is-active" data-action="endConcentration"
+            data-tooltip="{{pdLocalize "PLAYERDASH.Spells.EndConcentration"}}">
+      <i class="fa-solid fa-brain" inert></i> {{spells.concentration.names}} <i class="fa-solid fa-xmark" inert></i>
+    </button>
+    {{/if}}
+  </div>
+
+  {{#if spells.slots.length}}
+  <div class="pd-card pd-slots">
+    {{#each spells.slots}}
+    <div class="pd-slot-row">
+      <span class="pd-slot-label">{{label}}</span>
+      <span class="pd-pips">
+        {{#each pips}}
+        <button type="button" class="pd-pip pd-pip-button {{#if filled}}is-filled{{/if}}" data-action="spellSlot"
+                data-slot="{{../key}}" data-index="{{index}}"
+                aria-label="{{#if filled}}{{pdLocalize "PLAYERDASH.Spells.SpendSlot"}}{{else}}{{pdLocalize "PLAYERDASH.Spells.RestoreSlot"}}{{/if}}"></button>
+        {{/each}}
+      </span>
+      <span class="pd-slot-count">{{value}}/{{max}}</span>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="pd-toolbar">
+    <button type="button" class="pd-chip {{#if spells.filters.unprepared}}is-active{{/if}}" data-action="toggleFilter"
+            data-scope="spells" data-filter="unprepared" aria-pressed="{{spells.filters.unprepared}}">
+      <i class="fa-solid fa-book" inert></i> {{pdLocalize "PLAYERDASH.Filters.Unprepared"}}
+    </button>
+    <span class="pd-hint">{{pdLocalize "PLAYERDASH.Hints.ShiftClick"}}</span>
+  </div>
+
+  {{#each spells.groups}}
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{label}}</h3>
+    <ul class="pd-list">
+      {{#each spells}}
+      <li class="pd-entry {{#unless available}}is-unavailable{{/unless}}" data-item-id="{{itemId}}">
+        <button type="button" class="pd-entry-main" data-action="useItem">
+          <img src="{{img}}" alt="" class="pd-entry-img">
+          <span class="pd-entry-text">
+            <span class="pd-entry-name">{{name}}</span>
+            <span class="pd-entry-meta">
+              {{#if activation}}<span class="pd-tag">{{activation}}</span>{{/if}}
+              {{#if concentration}}<span class="pd-tag pd-tag-conc" data-tooltip="{{pdLocalize "PLAYERDASH.Spells.Concentration"}}">C</span>{{/if}}
+              {{#if ritual}}<span class="pd-tag pd-tag-ritual" data-tooltip="{{pdLocalize "PLAYERDASH.Spells.Ritual"}}">R</span>{{/if}}
+              {{#if components}}<span class="pd-tag">{{components}}</span>{{/if}}
+              {{#if method}}<span class="pd-tag">{{method}}</span>{{/if}}
+              {{#if save}}<span class="pd-tag pd-tag-save">{{save}}</span>{{/if}}
+              {{#if damage}}<span class="pd-tag pd-tag-damage"><i class="fa-solid fa-burst" inert></i> {{damage}}</span>{{/if}}
+            </span>
+          </span>
+          {{#if uses}}<span class="pd-uses {{#if uses.empty}}is-empty{{/if}}">{{uses.value}}/{{uses.max}}</span>{{/if}}
+        </button>
+        <button type="button" class="pd-icon-button" data-action="postItem" data-tooltip="{{pdLocalize "PLAYERDASH.Actions.Post"}}"
+                aria-label="{{pdLocalize "PLAYERDASH.Actions.Post"}}"><i class="fa-solid fa-comment" inert></i></button>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/each}}
+
+  {{else}}
+  <div class="pd-empty">
+    <i class="fa-solid fa-hat-wizard" inert></i>
+    <p>{{pdLocalize "PLAYERDASH.Spells.None"}}</p>
+  </div>
+  {{/if}}
+  {{/if}}
+</section>

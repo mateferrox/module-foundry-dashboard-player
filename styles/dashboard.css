@@ -1,0 +1,931 @@
+/* ==========================================================================
+   Player Dashboard
+   Scoped to .player-dashboard. Surfaces derive from currentColor so the
+   dashboard follows both the light and dark Foundry themes.
+   ========================================================================== */
+
+.player-dashboard {
+  --pd-text: var(--color-text-primary, currentColor);
+  --pd-text-muted: color-mix(in oklab, var(--pd-text) 62%, transparent);
+  --pd-surface: color-mix(in oklab, var(--pd-text) 6%, transparent);
+  --pd-surface-strong: color-mix(in oklab, var(--pd-text) 11%, transparent);
+  --pd-border: color-mix(in oklab, var(--pd-text) 18%, transparent);
+  --pd-accent: #d9822b;
+  --pd-success: #3fa55a;
+  --pd-warning: #d9a62b;
+  --pd-danger: #d0453b;
+  --pd-action: #3d8bd9;
+  --pd-bonus: #d9822b;
+  --pd-reaction: #9b59d0;
+  --pd-other: #7f8c8d;
+  --pd-radius: 8px;
+  --pd-gap: 0.5rem;
+
+  min-width: 360px;
+  min-height: 320px;
+  container: pd / inline-size;
+}
+
+.player-dashboard .window-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pd-gap);
+  padding: 0.6rem;
+  overflow: hidden;
+}
+
+.player-dashboard button {
+  font: inherit;
+  color: inherit;
+}
+
+.player-dashboard button:focus-visible {
+  outline: 2px solid var(--pd-accent);
+  outline-offset: 1px;
+}
+
+.player-dashboard [aria-disabled="true"],
+.player-dashboard button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-header {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.player-dashboard .pd-portrait {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 2px solid var(--pd-border);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--pd-surface);
+  cursor: pointer;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.player-dashboard .pd-portrait:hover {
+  border-color: var(--pd-accent);
+  transform: scale(1.03);
+}
+
+.player-dashboard .pd-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border: none;
+}
+
+.player-dashboard .pd-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.player-dashboard .pd-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-name {
+  margin: 0;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-dashboard .pd-hp {
+  position: relative;
+}
+
+.player-dashboard .pd-hp-bar {
+  position: relative;
+  height: 1.5rem;
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface-strong);
+  overflow: hidden;
+}
+
+.player-dashboard .pd-hp-fill,
+.player-dashboard .pd-hp-temp {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--pd-pct);
+  transition: width 300ms ease;
+}
+
+.player-dashboard .pd-hp-fill { background: var(--pd-success); }
+.player-dashboard .pd-tone-wounded .pd-hp-fill { background: var(--pd-warning); }
+.player-dashboard .pd-tone-critical .pd-hp-fill { background: var(--pd-danger); }
+
+.player-dashboard .pd-hp-temp {
+  background: repeating-linear-gradient(45deg, #5dade2aa 0 6px, #5dade255 6px 12px);
+}
+
+.player-dashboard .pd-hp-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  color: #fff;
+  text-shadow: 0 0 3px #000, 0 0 2px #000;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-dashboard .pd-hp-temp-text { color: #aed6f1; }
+
+.player-dashboard .pd-stats,
+.player-dashboard .pd-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-dashboard .pd-stats > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--pd-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.player-dashboard .pd-stats > li:has(> button) {
+  padding: 0;
+  background: none;
+}
+
+.player-dashboard .pd-status {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--pd-border);
+  border-radius: 6px;
+  background: var(--pd-surface);
+  cursor: pointer;
+}
+
+.player-dashboard .pd-status img {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.player-dashboard .pd-status:hover {
+  border-color: var(--pd-danger);
+}
+
+.player-dashboard .pd-status-level {
+  position: absolute;
+  inset-inline-end: -4px;
+  inset-block-end: -4px;
+  min-width: 14px;
+  padding: 0 2px;
+  border-radius: 7px;
+  background: var(--pd-danger);
+  color: #fff;
+  font-size: 0.65rem;
+  line-height: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Tabs
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-tabs {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin: 0;
+  border: none;
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface);
+}
+
+.player-dashboard .pd-tabs.hidden { display: none; }
+
+.player-dashboard .pd-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.5rem;
+  border: none;
+  border-radius: calc(var(--pd-radius) - 2px);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.player-dashboard .pd-tab:hover { background: var(--pd-surface-strong); }
+
+.player-dashboard .pd-tab.active {
+  background: var(--pd-accent);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Panels
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding-inline-end: 0.25rem;
+}
+
+.player-dashboard .pd-panel:not(.active) { display: none; }
+
+.player-dashboard .pd-panel.active {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.player-dashboard .pd-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-group-title {
+  margin: 0;
+  padding-block-end: 0.2rem;
+  border-block-end: 1px solid var(--pd-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pd-text-muted);
+}
+
+.player-dashboard .pd-type-action .pd-group-title { color: var(--pd-action); border-color: var(--pd-action); }
+.player-dashboard .pd-type-bonus .pd-group-title { color: var(--pd-bonus); border-color: var(--pd-bonus); }
+.player-dashboard .pd-type-reaction .pd-group-title { color: var(--pd-reaction); border-color: var(--pd-reaction); }
+
+.player-dashboard .pd-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid var(--pd-border);
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface);
+}
+
+.player-dashboard .pd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-hint {
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+  color: var(--pd-text-muted);
+}
+
+.player-dashboard .pd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--pd-text-muted);
+  grid-column: 1 / -1;
+}
+
+.player-dashboard .pd-empty > i { font-size: 2rem; }
+.player-dashboard .pd-empty p { margin: 0; }
+.player-dashboard .pd-empty-small { padding: 0.5rem; }
+
+/* --------------------------------------------------------------------------
+   Buttons & chips
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--pd-border);
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface-strong);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.player-dashboard .pd-button:hover:not(:disabled) { border-color: var(--pd-accent); }
+
+.player-dashboard .pd-button-primary {
+  border-color: var(--pd-accent);
+  background: var(--pd-accent);
+  color: #fff;
+}
+
+.player-dashboard .pd-button-danger {
+  border-color: var(--pd-danger);
+  background: var(--pd-danger);
+  color: #fff;
+}
+
+.player-dashboard .pd-icon-button {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pd-text-muted);
+  cursor: pointer;
+}
+
+.player-dashboard .pd-icon-button:hover:not(:disabled) {
+  background: var(--pd-surface-strong);
+  color: var(--pd-text);
+}
+
+.player-dashboard .pd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: auto;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--pd-border);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.player-dashboard .pd-chip.is-active {
+  border-color: var(--pd-accent);
+  background: color-mix(in oklab, var(--pd-accent) 22%, transparent);
+}
+
+.player-dashboard .pd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  background: var(--pd-surface-strong);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.player-dashboard .pd-tag-hit { background: color-mix(in oklab, var(--pd-action) 25%, transparent); }
+.player-dashboard .pd-tag-save { background: color-mix(in oklab, var(--pd-reaction) 25%, transparent); }
+.player-dashboard .pd-tag-damage { background: color-mix(in oklab, var(--pd-danger) 22%, transparent); }
+.player-dashboard .pd-tag-conc,
+.player-dashboard .pd-tag-ritual { font-weight: 700; }
+
+/* --------------------------------------------------------------------------
+   Entries (actions, spells, items)
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-dashboard .pd-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface);
+  transition: background-color 120ms ease;
+}
+
+.player-dashboard .pd-entry:hover { background: var(--pd-surface-strong); }
+.player-dashboard .pd-entry.is-unavailable { opacity: 0.55; }
+
+.player-dashboard .pd-resource { padding: 0.25rem 0.4rem; }
+
+.player-dashboard .pd-entry-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border: none;
+  border-radius: var(--pd-radius);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.player-dashboard .pd-entry-img {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.player-dashboard .pd-entry-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.player-dashboard .pd-entry-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.player-dashboard .pd-entry-name em {
+  font-weight: 400;
+  color: var(--pd-text-muted);
+}
+
+.player-dashboard .pd-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.player-dashboard .pd-uses {
+  flex: none;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--pd-surface-strong);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-dashboard .pd-uses.is-empty { color: var(--pd-danger); }
+
+.player-dashboard .pd-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.player-dashboard .pd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--pd-border);
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.player-dashboard .pd-tile > i { font-size: 1.15rem; }
+
+.player-dashboard .pd-tile:hover {
+  border-color: var(--pd-accent);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Combat
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-turn-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--pd-border);
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface);
+}
+
+.player-dashboard .pd-turn-banner.is-my-turn {
+  border-color: var(--pd-accent);
+  background: color-mix(in oklab, var(--pd-accent) 18%, transparent);
+  animation: pd-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pd-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--pd-accent) 45%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+.player-dashboard .pd-turn-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.player-dashboard .pd-round {
+  font-size: 0.75rem;
+  color: var(--pd-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.player-dashboard .pd-turn-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-economy {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-economy-pip {
+  --pd-type: var(--pd-other);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid var(--pd-type);
+  border-radius: var(--pd-radius);
+  background: color-mix(in oklab, var(--pd-type) 20%, transparent);
+  cursor: pointer;
+}
+
+.player-dashboard .pd-economy-pip > i { color: var(--pd-type); }
+.player-dashboard .pd-economy-pip.pd-type-action { --pd-type: var(--pd-action); }
+.player-dashboard .pd-economy-pip.pd-type-bonus { --pd-type: var(--pd-bonus); }
+.player-dashboard .pd-economy-pip.pd-type-reaction { --pd-type: var(--pd-reaction); }
+
+.player-dashboard .pd-economy-pip.is-used {
+  background: transparent;
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.player-dashboard .pd-initiative {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-dashboard .pd-combatant-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface);
+  text-align: start;
+  cursor: pointer;
+}
+
+.player-dashboard .pd-combatant-button:hover { background: var(--pd-surface-strong); }
+
+.player-dashboard .pd-combatant.is-active .pd-combatant-button {
+  border-color: var(--pd-accent);
+  background: color-mix(in oklab, var(--pd-accent) 15%, transparent);
+}
+
+.player-dashboard .pd-combatant.is-mine .pd-combatant-name { font-weight: 700; }
+.player-dashboard .pd-combatant.is-defeated { opacity: 0.5; }
+.player-dashboard .pd-combatant.is-hidden { opacity: 0.7; font-style: italic; }
+
+.player-dashboard .pd-init {
+  flex: none;
+  min-width: 2ch;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-dashboard .pd-combatant-img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.player-dashboard .pd-combatant-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-dashboard .pd-health {
+  flex: none;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: var(--pd-surface-strong);
+}
+
+.player-dashboard .pd-health.pd-tone-healthy { color: var(--pd-success); }
+.player-dashboard .pd-health.pd-tone-wounded { color: var(--pd-warning); }
+.player-dashboard .pd-health.pd-tone-critical,
+.player-dashboard .pd-health.pd-tone-down { color: var(--pd-danger); }
+
+.player-dashboard .pd-defeated-icon { color: var(--pd-danger); }
+
+.player-dashboard .pd-death {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-color: var(--pd-danger);
+}
+
+.player-dashboard .pd-death-track {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.player-dashboard .pd-death-label { font-weight: 700; }
+
+/* --------------------------------------------------------------------------
+   Pips (spell slots, death saves)
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-pips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.player-dashboard .pd-pip {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid var(--pd-accent);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.player-dashboard .pd-pip.is-filled { background: var(--pd-accent); }
+.player-dashboard .pd-pip-button { cursor: pointer; transition: transform 100ms ease; }
+.player-dashboard .pd-pip-button:hover { transform: scale(1.2); }
+
+.player-dashboard .pd-pips-success .pd-pip { border-color: var(--pd-success); }
+.player-dashboard .pd-pips-success .pd-pip.is-filled { background: var(--pd-success); }
+.player-dashboard .pd-pips-failure .pd-pip { border-color: var(--pd-danger); }
+.player-dashboard .pd-pips-failure .pd-pip.is-filled { background: var(--pd-danger); }
+
+/* --------------------------------------------------------------------------
+   Spells
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-spell-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-slots { gap: 0.3rem; }
+
+.player-dashboard .pd-slot-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, auto) 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.player-dashboard .pd-slot-label { font-size: 0.85rem; }
+
+.player-dashboard .pd-slot-count {
+  font-size: 0.8rem;
+  color: var(--pd-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Rolls
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-abilities {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-ability {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+  padding: 0.35rem;
+  border: 1px solid var(--pd-border);
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface);
+  text-align: center;
+}
+
+.player-dashboard .pd-ability-abbr {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--pd-text-muted);
+}
+
+.player-dashboard .pd-ability-score {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.player-dashboard .pd-ability-roll {
+  padding: 0.15rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--pd-surface-strong);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.player-dashboard .pd-ability-roll small { color: var(--pd-text-muted); }
+.player-dashboard .pd-ability-roll:hover { border-color: var(--pd-accent); }
+.player-dashboard .pd-ability-roll.is-proficient { border-color: color-mix(in oklab, var(--pd-accent) 60%, transparent); }
+
+.player-dashboard .pd-skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.2rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-dashboard .pd-skill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.2rem 0.4rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.player-dashboard .pd-skill:hover { background: var(--pd-surface-strong); }
+
+.player-dashboard .pd-skill-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-dashboard .pd-skill-name small { color: var(--pd-text-muted); }
+.player-dashboard .pd-skill-total { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.player-dashboard .pd-prof {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--pd-text-muted);
+  border-radius: 50%;
+}
+
+.player-dashboard .pd-prof-half { background: linear-gradient(90deg, var(--pd-accent) 50%, transparent 50%); border-color: var(--pd-accent); }
+.player-dashboard .pd-prof-proficient { background: var(--pd-accent); border-color: var(--pd-accent); }
+.player-dashboard .pd-prof-expertise { background: var(--pd-accent); border-color: var(--pd-accent); box-shadow: 0 0 0 2px color-mix(in oklab, var(--pd-accent) 40%, transparent); }
+
+.player-dashboard .pd-rest {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.player-dashboard .pd-hit-dice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-rest-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.player-dashboard .pd-conditions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.25rem;
+}
+
+.player-dashboard .pd-condition {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--pd-border);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 0.8rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.player-dashboard .pd-condition img {
+  width: 20px;
+  height: 20px;
+  border: none;
+  opacity: 0.6;
+}
+
+.player-dashboard .pd-condition.is-active {
+  border-color: var(--pd-danger);
+  background: color-mix(in oklab, var(--pd-danger) 18%, transparent);
+}
+
+.player-dashboard .pd-condition.is-active img { opacity: 1; }
+
+/* --------------------------------------------------------------------------
+   Compact layout for narrow windows
+   -------------------------------------------------------------------------- */
+
+@container pd (max-width: 440px) {
+  .player-dashboard .pd-tab span { display: none; }
+  .player-dashboard .pd-abilities { grid-template-columns: repeat(3, 1fr); }
+  .player-dashboard .pd-skills { grid-template-columns: 1fr; }
+  .player-dashboard .pd-portrait { width: 56px; height: 56px; }
+  .player-dashboard .pd-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-dashboard *,
+  .player-dashboard *::before,
+  .player-dashboard *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Chat card for common actions */
+.player-dashboard-chat h3 {
+  margin: 0 0 0.25rem;
+}

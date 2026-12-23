@@ -1,0 +1,71 @@
+<header class="pd-header">
+  {{#if header}}
+  <button type="button" class="pd-portrait" data-action="panToActor" data-tooltip="{{pdLocalize "PLAYERDASH.Header.PanToToken"}}">
+    <img src="{{header.img}}" alt="{{header.name}}">
+  </button>
+
+  <div class="pd-identity">
+    <div class="pd-name-row">
+      <h2 class="pd-name">{{header.name}}</h2>
+      <button type="button" class="pd-icon-button" data-action="openSheet" data-tooltip="{{pdLocalize "PLAYERDASH.Header.OpenSheet"}}"
+              aria-label="{{pdLocalize "PLAYERDASH.Header.OpenSheet"}}">
+        <i class="fa-solid fa-id-card" inert></i>
+      </button>
+    </div>
+
+    <div class="pd-hp pd-tone-{{header.hp.tone}}" role="meter" aria-valuemin="0" aria-valuemax="{{header.hp.max}}"
+         aria-valuenow="{{header.hp.value}}" aria-label="{{pdLocalize "PLAYERDASH.Header.HP"}}">
+      <div class="pd-hp-bar">
+        <span class="pd-hp-fill" style="--pd-pct: {{header.hp.pct}}%"></span>
+        {{#if header.hp.temp}}<span class="pd-hp-temp" style="--pd-pct: {{header.hp.tempPct}}%"></span>{{/if}}
+      </div>
+      <span class="pd-hp-text">
+        <i class="fa-solid fa-heart" inert></i>
+        <strong>{{header.hp.value}}</strong>/{{header.hp.max}}
+        {{#if header.hp.temp}}<span class="pd-hp-temp-text">+{{header.hp.temp}}</span>{{/if}}
+      </span>
+    </div>
+
+    <ul class="pd-stats">
+      <li data-tooltip="{{pdLocalize "PLAYERDASH.Header.AC"}}"><i class="fa-solid fa-shield" inert></i> {{header.ac}}</li>
+      <li data-tooltip="{{pdLocalize "PLAYERDASH.Header.Speed"}}"><i class="fa-solid fa-shoe-prints" inert></i> {{header.speed.walk}} {{header.speed.units}}</li>
+      <li data-tooltip="{{pdLocalize "PLAYERDASH.Header.Initiative"}}"><i class="fa-solid fa-bolt" inert></i> {{header.initiative}}</li>
+      {{#if header.isCharacter}}
+      <li>
+        <button type="button" class="pd-chip {{#if header.inspiration}}is-active{{/if}}" data-action="toggleInspiration"
+                aria-pressed="{{header.inspiration}}" data-tooltip="{{pdLocalize "PLAYERDASH.Header.Inspiration"}}">
+          <i class="fa-solid fa-star" inert></i>
+        </button>
+      </li>
+      {{/if}}
+    </ul>
+
+    {{#if (or header.concentration header.statuses.length)}}
+    <ul class="pd-statuses">
+      {{#if header.concentration}}
+      <li class="pd-concentration" data-tooltip="{{pdLocalize "PLAYERDASH.Spells.Concentrating" name=header.concentration}}">
+        <button type="button" class="pd-chip is-active" data-action="endConcentration"
+                aria-label="{{pdLocalize "PLAYERDASH.Spells.EndConcentration"}}">
+          <i class="fa-solid fa-brain" inert></i> {{header.concentration}}
+        </button>
+      </li>
+      {{/if}}
+      {{#each header.statuses}}
+      <li>
+        <button type="button" class="pd-status" data-action="removeCondition" data-condition-id="{{id}}"
+                data-tooltip="{{name}}{{#if level}} ({{level}}){{/if}}" aria-label="{{name}}">
+          <img src="{{img}}" alt="">
+          {{#if level}}<span class="pd-status-level">{{level}}</span>{{/if}}
+        </button>
+      </li>
+      {{/each}}
+    </ul>
+    {{/if}}
+  </div>
+  {{else}}
+  <div class="pd-empty">
+    <i class="fa-solid fa-user-slash" inert></i>
+    <p>{{#if isGM}}{{pdLocalize "PLAYERDASH.Empty.GM"}}{{else}}{{pdLocalize "PLAYERDASH.Empty.Player"}}{{/if}}</p>
+  </div>
+  {{/if}}
+</header>

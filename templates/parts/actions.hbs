@@ -1,0 +1,59 @@
+<section class="tab pd-panel pd-actions {{tab.cssClass}}" data-group="primary" data-tab="actions">
+  {{#if actor}}
+  <div class="pd-toolbar" role="group" aria-label="{{pdLocalize "PLAYERDASH.Filters.Label"}}">
+    <button type="button" class="pd-chip {{#if actions.filters.equipped}}is-active{{/if}}" data-action="toggleFilter"
+            data-scope="actions" data-filter="equipped" aria-pressed="{{actions.filters.equipped}}">
+      <i class="fa-solid fa-shirt" inert></i> {{pdLocalize "PLAYERDASH.Filters.Equipped"}}
+    </button>
+    <button type="button" class="pd-chip {{#if actions.filters.available}}is-active{{/if}}" data-action="toggleFilter"
+            data-scope="actions" data-filter="available" aria-pressed="{{actions.filters.available}}">
+      <i class="fa-solid fa-circle-check" inert></i> {{pdLocalize "PLAYERDASH.Filters.Available"}}
+    </button>
+    <span class="pd-hint">{{pdLocalize "PLAYERDASH.Hints.ShiftClick"}}</span>
+  </div>
+
+  {{#each actions.groups}}
+  <section class="pd-group pd-type-{{key}}">
+    <h3 class="pd-group-title">{{pdLocalize label}}</h3>
+    <ul class="pd-list">
+      {{#each entries}}
+      <li class="pd-entry {{#if unavailable}}is-unavailable{{/if}}" data-item-id="{{itemId}}" data-activity-id="{{activityId}}">
+        <button type="button" class="pd-entry-main" data-action="useActivity" {{#if unavailable}}aria-disabled="true"{{/if}}>
+          <img src="{{img}}" alt="" class="pd-entry-img">
+          <span class="pd-entry-text">
+            <span class="pd-entry-name">{{name}}{{#if subtitle}} <em>· {{subtitle}}</em>{{/if}}</span>
+            <span class="pd-entry-meta">
+              <span class="pd-tag">{{typeLabel}}</span>
+              {{#if toHit}}<span class="pd-tag pd-tag-hit"><i class="fa-solid fa-crosshairs" inert></i> {{toHit}}</span>{{/if}}
+              {{#if save}}<span class="pd-tag pd-tag-save">{{save}}</span>{{/if}}
+              {{#if damage}}<span class="pd-tag pd-tag-damage"><i class="fa-solid fa-burst" inert></i> {{damage}}</span>{{/if}}
+            </span>
+          </span>
+          {{#if uses}}<span class="pd-uses {{#if uses.empty}}is-empty{{/if}}">{{uses.value}}/{{uses.max}}</span>{{/if}}
+          {{#if (ne quantity null)}}<span class="pd-uses {{#unless quantity}}is-empty{{/unless}}">×{{quantity}}</span>{{/if}}
+        </button>
+        <button type="button" class="pd-icon-button" data-action="postItem" data-tooltip="{{pdLocalize "PLAYERDASH.Actions.Post"}}"
+                aria-label="{{pdLocalize "PLAYERDASH.Actions.Post"}}"><i class="fa-solid fa-comment" inert></i></button>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/each}}
+
+  {{#if actions.isEmpty}}
+  <div class="pd-empty pd-empty-small"><p>{{pdLocalize "PLAYERDASH.Actions.None"}}</p></div>
+  {{/if}}
+
+  <section class="pd-group pd-common">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Common.Title"}}</h3>
+    <div class="pd-grid">
+      {{#each actions.common}}
+      <button type="button" class="pd-tile" data-action="commonAction" data-common-id="{{id}}" data-tooltip="{{pdLocalize hint}}">
+        <i class="{{icon}}" inert></i>
+        <span>{{pdLocalize label}}</span>
+      </button>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+</section>

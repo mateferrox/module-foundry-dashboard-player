@@ -1,0 +1,152 @@
+{
+  "PLAYERDASH": {
+    "Title": "Player Dashboard",
+    "Open": "Open Player Dashboard",
+    "Settings": {
+      "Language": {
+        "Name": "Dashboard language",
+        "Hint": "Language used by the dashboard interface. \"Automatic\" follows the Foundry language. D&D 5e system terms (skills, conditions…) always follow the Foundry language.",
+        "Auto": "Automatic (Foundry language)"
+      },
+      "AutoOpen": {
+        "Name": "Open on my turn",
+        "Hint": "Automatically open the dashboard on the Combat tab when your character's turn begins."
+      },
+      "RememberPosition": {
+        "Name": "Remember window position",
+        "Hint": "Reopen the dashboard where you left it, with the same size."
+      }
+    },
+    "Keybinding": {
+      "Open": "Toggle Player Dashboard",
+      "OpenHint": "Open or close the dashboard of your character."
+    },
+    "Warn": {
+      "NotOwner": "You do not own this character.",
+      "NoToken": "No token for this character on the current scene."
+    },
+    "Tabs": {
+      "Label": "Dashboard sections",
+      "combat": "Combat",
+      "actions": "Actions",
+      "spells": "Spells",
+      "rolls": "Rolls"
+    },
+    "Header": {
+      "PanToToken": "Select and center your token",
+      "OpenSheet": "Open character sheet",
+      "HP": "Hit Points",
+      "AC": "Armor Class",
+      "Speed": "Speed",
+      "Initiative": "Initiative",
+      "Inspiration": "Heroic Inspiration"
+    },
+    "Empty": {
+      "GM": "Select a token to show its dashboard.",
+      "Player": "No character assigned. Ask the GM to assign you a character in the user configuration."
+    },
+    "Combat": {
+      "Health": {
+        "Unharmed": "Unharmed",
+        "Injured": "Injured",
+        "Bloodied": "Bloodied",
+        "Down": "Down"
+      },
+      "DeathSaves": "Death Saves",
+      "Successes": "Successes",
+      "Failures": "Failures",
+      "RollDeathSave": "Roll Death Save",
+      "Round": "Round {round}",
+      "YourTurn": "It's your turn!",
+      "TurnOf": "{name}'s turn",
+      "InProgress": "Combat in progress",
+      "NotStarted": "Combat not started yet",
+      "RollInitiative": "Roll Initiative",
+      "EndTurn": "End Turn",
+      "NoCombat": "No active combat."
+    },
+    "Economy": {
+      "Label": "Action economy for this turn",
+      "action": "Action",
+      "bonus": "Bonus Action",
+      "reaction": "Reaction",
+      "other": "Other",
+      "Used": "Used: click to mark as available",
+      "Available": "Available: click to mark as used"
+    },
+    "Filters": {
+      "Label": "Filters",
+      "Equipped": "Equipped only",
+      "Available": "Usable now",
+      "Unprepared": "Show unprepared"
+    },
+    "Hints": {
+      "ShiftClick": "Shift+click: skip dialog · Right-click: open item"
+    },
+    "Actions": {
+      "Post": "Show in chat",
+      "None": "No usable items or features."
+    },
+    "Common": {
+      "Title": "Common Actions",
+      "dash": {
+        "Label": "Dash",
+        "Hint": "Gain extra movement equal to your Speed for the current turn."
+      },
+      "disengage": {
+        "Label": "Disengage",
+        "Hint": "Your movement doesn't provoke Opportunity Attacks for the rest of the turn."
+      },
+      "dodge": {
+        "Label": "Dodge",
+        "Hint": "Until the start of your next turn, attack rolls against you have Disadvantage and you make Dexterity saving throws with Advantage."
+      },
+      "help": {
+        "Label": "Help",
+        "Hint": "Assist an ally with an ability check or distract an enemy within reach to give an ally Advantage on their next attack."
+      },
+      "hide": {
+        "Label": "Hide",
+        "Hint": "Make a Dexterity (Stealth) check to hide."
+      },
+      "search": {
+        "Label": "Search",
+        "Hint": "Make a Wisdom (Perception) check to notice something."
+      },
+      "ready": {
+        "Label": "Ready",
+        "Hint": "Prepare an action to take as a Reaction in response to a trigger you define."
+      }
+    },
+    "Spells": {
+      "Concentrating": "Concentrating on: {name}",
+      "EndConcentration": "End concentration",
+      "Concentration": "Concentration",
+      "Ritual": "Ritual",
+      "DC": "DC",
+      "Attack": "Spell attack bonus",
+      "SpendSlot": "Spend slot",
+      "RestoreSlot": "Restore slot",
+      "None": "This character has no spells."
+    },
+    "Rolls": {
+      "Abilities": "Abilities",
+      "Check": "{name} check",
+      "CheckShort": "Chk",
+      "Save": "{name} saving throw",
+      "SaveShort": "Save",
+      "Skills": "Skills",
+      "Passive": "Passive: {value}",
+      "Tools": "Tools",
+      "Resources": "Resources & Limited Uses",
+      "Spend": "Spend one use",
+      "Recover": "Recover one use",
+      "Consumables": "Consumables",
+      "Rest": "Rest & Recovery",
+      "HitDice": "Hit Dice",
+      "ShortRest": "Short Rest",
+      "LongRest": "Long Rest",
+      "Conditions": "Conditions"
+    }
+  }
+}

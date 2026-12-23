@@ -1,0 +1,92 @@
+<section class="tab pd-panel pd-combat {{tab.cssClass}}" data-group="primary" data-tab="combat">
+  {{#if actor}}
+
+  {{#if combat.deathSaves}}
+  <div class="pd-card pd-death">
+    <div class="pd-death-track">
+      <span class="pd-death-label">{{pdLocalize "PLAYERDASH.Combat.DeathSaves"}}</span>
+      <span class="pd-pips pd-pips-success" aria-label="{{pdLocalize "PLAYERDASH.Combat.Successes"}}">
+        {{#each combat.deathSaves.success}}<span class="pd-pip {{#if filled}}is-filled{{/if}}"></span>{{/each}}
+      </span>
+      <span class="pd-pips pd-pips-failure" aria-label="{{pdLocalize "PLAYERDASH.Combat.Failures"}}">
+        {{#each combat.deathSaves.failure}}<span class="pd-pip {{#if filled}}is-filled{{/if}}"></span>{{/each}}
+      </span>
+    </div>
+    <button type="button" class="pd-button pd-button-danger" data-action="deathSave">
+      <i class="fa-solid fa-skull" inert></i> {{pdLocalize "PLAYERDASH.Combat.RollDeathSave"}}
+    </button>
+  </div>
+  {{/if}}
+
+  {{#if combat.hasCombat}}
+  <div class="pd-turn-banner {{#if combat.isMyTurn}}is-my-turn{{/if}}" role="status">
+    <div class="pd-turn-info">
+      {{#if combat.started}}
+      <span class="pd-round">{{pdLocalize "PLAYERDASH.Combat.Round" round=combat.round}}</span>
+      <strong>
+        {{#if combat.isMyTurn}}{{pdLocalize "PLAYERDASH.Combat.YourTurn"}}
+        {{else if combat.currentName}}{{pdLocalize "PLAYERDASH.Combat.TurnOf" name=combat.currentName}}
+        {{else}}{{pdLocalize "PLAYERDASH.Combat.InProgress"}}{{/if}}
+      </strong>
+      {{else}}
+      <strong>{{pdLocalize "PLAYERDASH.Combat.NotStarted"}}</strong>
+      {{/if}}
+    </div>
+    <div class="pd-turn-actions">
+      {{#if combat.needsInitiative}}
+      <button type="button" class="pd-button" data-action="rollInitiative">
+        <i class="fa-solid fa-dice-d20" inert></i> {{pdLocalize "PLAYERDASH.Combat.RollInitiative"}}
+      </button>
+      {{/if}}
+      {{#if combat.canEndTurn}}
+      <button type="button" class="pd-button pd-button-primary" data-action="endTurn">
+        <i class="fa-solid fa-check" inert></i> {{pdLocalize "PLAYERDASH.Combat.EndTurn"}}
+      </button>
+      {{/if}}
+    </div>
+  </div>
+
+  {{#if combat.started}}
+  <div class="pd-economy" role="group" aria-label="{{pdLocalize "PLAYERDASH.Economy.Label"}}">
+    {{#each combat.economy}}
+    <button type="button" class="pd-economy-pip pd-type-{{type}} {{#if used}}is-used{{/if}}" data-action="toggleEconomy"
+            data-economy="{{type}}" aria-pressed="{{used}}"
+            data-tooltip="{{#if used}}{{pdLocalize "PLAYERDASH.Economy.Used"}}{{else}}{{pdLocalize "PLAYERDASH.Economy.Available"}}{{/if}}">
+      <i class="fa-solid {{#if used}}fa-circle-xmark{{else}}fa-circle{{/if}}" inert></i>
+      <span>{{pdLocalize label}}</span>
+    </button>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <ol class="pd-initiative">
+    {{#each combat.turns}}
+    <li class="pd-combatant {{#if active}}is-active{{/if}} {{#if mine}}is-mine{{/if}} {{#if defeated}}is-defeated{{/if}} {{#if hidden}}is-hidden{{/if}}"
+        data-token-id="{{tokenId}}" {{#if active}}aria-current="true"{{/if}}>
+      <button type="button" class="pd-combatant-button" data-action="focusCombatant">
+        <span class="pd-init">{{initiative}}</span>
+        <img src="{{img}}" alt="" class="pd-combatant-img">
+        <span class="pd-combatant-name">{{name}}</span>
+        {{#if health}}
+        <span class="pd-health pd-tone-{{health.tone}}">
+          {{#if health.numbers}}{{health.numbers}}{{else}}{{pdLocalize health.label}}{{/if}}
+        </span>
+        {{/if}}
+        {{#if defeated}}<i class="fa-solid fa-skull pd-defeated-icon" inert></i>{{/if}}
+      </button>
+    </li>
+    {{/each}}
+  </ol>
+
+  {{else}}
+  <div class="pd-empty">
+    <i class="fa-solid fa-dove" inert></i>
+    <p>{{pdLocalize "PLAYERDASH.Combat.NoCombat"}}</p>
+    <button type="button" class="pd-button" disabled>
+      <i class="fa-solid fa-dice-d20" inert></i> {{pdLocalize "PLAYERDASH.Combat.RollInitiative"}}
+    </button>
+  </div>
+  {{/if}}
+
+  {{/if}}
+</section>

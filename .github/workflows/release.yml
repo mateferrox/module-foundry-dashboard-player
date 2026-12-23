@@ -1,0 +1,51 @@
+# Release workflow: on tag push (v*) builds dashboard-player.zip and attaches it
+# together with module.json to a GitHub Release, so the module can be installed
+# in Foundry via the manifest URL:
+#   https://github.com/<owner>/<repo>/releases/download/<tag>/module.json
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set version from tag
+        id: version
+        run: echo "v=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Patch module.json version and download
+        run: |
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync("module.json", "utf8"));
+            m.version = process.env.V;
+            m.download = `https://github.com/${process.env.REPO}/releases/download/v${V}/${m.id}.zip`;
+            m.manifest = `https://github.com/${process.env.REPO}/releases/download/v${V}/module.json`;
+            fs.writeFileSync("module.json", JSON.stringify(m, null, 2));
+          '
+        env:
+          V: ${{ steps.version.outputs.v }}
+          REPO: ${{ github.repository }}
+
+      - name: Build package zip
+        run: |
+          cd /tmp
+          cp -r "$GITHUB_WORKSPACE" dashboard-player
+          rm -rf dashboard-player/.git dashboard-player/.github dashboard-player/AGENTS.md
+          find dashboard-player -name ".DS_Store" -delete
+          zip -qr "$GITHUB_WORKSPACE/dashboard-player.zip" dashboard-player
+
+      - name: Create release
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" --generate-notes \
+            "${GITHUB_WORKSPACE}/dashboard-player.zip" "${GITHUB_WORKSPACE}/module.json"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

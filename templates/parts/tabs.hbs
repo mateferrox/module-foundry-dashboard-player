@@ -1,0 +1,9 @@
+<nav class="pd-tabs tabs {{#unless actor}}hidden{{/unless}}" aria-label="{{pdLocalize "PLAYERDASH.Tabs.Label"}}">
+  {{#each tabs as |tab|}}
+  <button type="button" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}"
+          class="pd-tab {{tab.cssClass}}" aria-pressed="{{tab.active}}">
+    <i class="{{tab.icon}}" inert></i>
+    <span inert>{{tab.label}}</span>
+  </button>
+  {{/each}}
+</nav>
