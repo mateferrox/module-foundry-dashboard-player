@@ -44,7 +44,11 @@
       "combat": "Combat",
       "actions": "Actions",
       "spells": "Spells",
-      "rolls": "Rolls"
+      "rolls": "Rolls",
+      "changelog": "Changelog"
+    },
+    "Changelog": {
+      "Current": "Installed version:"
     },
     "Header": {
       "PanToToken": "Select and center your token",

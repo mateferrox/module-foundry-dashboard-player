@@ -1,6 +1,7 @@
 import { resolveActor } from "./actor-resolver.mjs";
 import { ALL_PARTS, TEMPLATE_PATH } from "./constants.mjs";
 import { prepareActions } from "./data/actions.mjs";
+import { prepareChangelog } from "./data/changelog.mjs";
 import { prepareCombat } from "./data/combat.mjs";
 import { prepareCombos } from "./data/combos.mjs";
 import { prepareHeader } from "./data/header.mjs";
@@ -17,7 +18,8 @@ const TAB_ICONS = {
   combat: "fa-solid fa-swords",
   actions: "fa-solid fa-hand-fist",
   spells: "fa-solid fa-wand-sparkles",
-  rolls: "fa-solid fa-dice-d20"
+  rolls: "fa-solid fa-dice-d20",
+  changelog: "fa-solid fa-scroll"
 };
 
 export default class PlayerDashboard extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -76,7 +78,8 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     combat: { template: `${TEMPLATE_PATH}/parts/combat.hbs`, scrollable: [""] },
     actions: { template: `${TEMPLATE_PATH}/parts/actions.hbs`, scrollable: [""] },
     spells: { template: `${TEMPLATE_PATH}/parts/spells.hbs`, scrollable: [""] },
-    rolls: { template: `${TEMPLATE_PATH}/parts/rolls.hbs`, scrollable: [""] }
+    rolls: { template: `${TEMPLATE_PATH}/parts/rolls.hbs`, scrollable: [""] },
+    changelog: { template: `${TEMPLATE_PATH}/parts/changelog.hbs`, scrollable: [""] }
   };
 
   /** @override */
@@ -204,6 +207,10 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     context = await super._preparePartContext(partId, context, options);
     const actor = this.actor;
     if ( partId in (context.tabs ?? {}) ) context.tab = context.tabs[partId];
+    if ( partId === "changelog" ) {
+      context.changelog = prepareChangelog();
+      return context;
+    }
     if ( !actor ) return context;
     switch ( partId ) {
       case "header": context.header = prepareHeader(actor); break;

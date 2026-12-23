@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to this module are documented here — and shown in the
+dashboard "Changelog" tab (source: `scripts/data/changelog.mjs`, keep both in sync).
+
+## [0.2.0] — Unreleased
+
+- Added opening combos: per-character prepared move sequences, editable in the Combat tab
+- Added bonus-action conflict hint: economy pips show how many options compete for each slot
+- Added remaining-movement bar fed by Foundry v14 token movement history
+- Added focus modes in the Rolls tab (combat/exploration/social) with strengths and weaknesses
+- Added panel API: other modules can register dashboard tabs via api.registerPanel()
+- Added tablet mode: near-fullscreen, map-free layout via header button or client setting
+- Added Changelog tab
+- Fixed buttons overflowing their fixed height (icons misaligned in common actions)
+
+## [0.1.5] — 2025-12-23
+
+- Fixed Font Awesome icons missing in window header controls
+- Release workflow fixes: stable manifest URL, changelog-safe version patch
+
+## [0.1.1] — 2025-12-23
+
+- Added dashboard theme setting (auto/dark/light)
+- Added project URL to the module manifest
+
+## [0.1.0] — 2025-12-23
+
+- Initial release: floating per-player dashboard for D&D 5e
+- Combat overview: initiative order, action economy tracker, death saves
+- Actions tab: items grouped by activation type, common actions, filters
+- Spells tab: clickable spell slots, spells by level, concentration
+- Rolls tab: abilities, skills, tools, resources, consumables, rests, conditions
+- Italian/English dashboard language setting, remember-position setting

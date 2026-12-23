@@ -44,7 +44,11 @@
       "combat": "Combattimento",
       "actions": "Azioni",
       "spells": "Incantesimi",
-      "rolls": "Tiri"
+      "rolls": "Tiri",
+      "changelog": "Novità"
+    },
+    "Changelog": {
+      "Current": "Versione installata:"
     },
     "Header": {
       "PanToToken": "Seleziona e centra il tuo token",

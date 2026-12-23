@@ -6,6 +6,7 @@
 - i18n keys live under `PLAYERDASH.*` in `lang/en.json` and `lang/it.json`; keep both files in sync. Templates use the `pdLocalize` helper (supports the module language override), never `localize`.
 - External panels: other modules call `api.registerPanel()` (`scripts/panels.mjs`); `_configureRenderParts`/`_getTabsConfig`/`_preparePartContext` in `dashboard-app.mjs` merge them in dynamically. `dashboard-player.renderPanels` hook fires after every render.
 - Combos are stored per-actor in the flag `flags.dashboard-player.combos` (see `scripts/data/combos.mjs` for the shape).
+- Changelog: `scripts/data/changelog.mjs` feeds the in-app tab; keep `CHANGELOG.md` in sync. Entries are written in English.
 
 ## Verification
 - Syntax: `for f in $(fd -e mjs . scripts); do node --check "$f"; done`

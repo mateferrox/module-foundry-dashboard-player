@@ -4,4 +4,4 @@ export const TEMPLATE_PATH = `modules/${MODULE_ID}/templates`;
 
 export const ACTIVATION_GROUPS = ["action", "bonus", "reaction", "other"];
 
-export const ALL_PARTS = ["header", "tabs", "combat", "actions", "spells", "rolls"];
+export const ALL_PARTS = ["header", "tabs", "combat", "actions", "spells", "rolls", "changelog"];

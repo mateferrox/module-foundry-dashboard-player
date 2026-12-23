@@ -1,0 +1,14 @@
+<section class="tab pd-panel pd-changelog {{tab.cssClass}}" data-group="primary" data-tab="changelog">
+  <p class="pd-changelog-current">{{pdLocalize "PLAYERDASH.Changelog.Current"}} <strong>v{{changelog.moduleVersion}}</strong></p>
+
+  {{#each changelog.versions}}
+  <section class="pd-group">
+    <h3 class="pd-group-title">v{{version}} <small class="pd-changelog-date">{{date}}</small></h3>
+    <ul class="pd-changelog-list">
+      {{#each changes}}
+      <li>{{this}}</li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/each}}
+</section>
