@@ -36,6 +36,10 @@
 
 .player-dashboard button {
   color: inherit;
+  /* Foundry's global `button` fixes height to --button-size (2em); dashboard buttons
+     size to their content instead. */
+  height: auto;
+  min-height: 0;
 }
 
 /* Must not touch Font-Awesome buttons (window header controls carry .icon + fa-*). */
@@ -535,7 +539,17 @@
   transition: border-color 120ms ease, transform 120ms ease;
 }
 
-.player-dashboard .pd-tile > i { font-size: 1.15rem; }
+.player-dashboard .pd-tile > i {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* Neutralize icon margins injected by core/other modules inside dashboard buttons. */
+.player-dashboard .pd-panel button > i.fa-solid,
+.player-dashboard .pd-panel button > i.fa-regular,
+.player-dashboard .pd-panel button > i.fas {
+  margin: 0;
+}
 
 .player-dashboard .pd-tile:hover {
   border-color: var(--pd-accent);
