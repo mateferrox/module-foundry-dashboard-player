@@ -35,8 +35,12 @@
 }
 
 .player-dashboard button {
-  font: inherit;
   color: inherit;
+}
+
+/* Must not touch Font-Awesome buttons (window header controls carry .icon + fa-*). */
+.player-dashboard button:not(.header-control):not(.icon) {
+  font: inherit;
 }
 
 .player-dashboard button:focus-visible {
