@@ -13,7 +13,8 @@ Hooks.once("init", () => {
       const app = PlayerDashboard.instance;
       if ( app?.rendered ) app.render({ window: { title: app.title } });
       ui.controls?.render();
-    }
+    },
+    onThemeChange: () => PlayerDashboard.instance?.applyTheme()
   });
   registerHelpers();
 

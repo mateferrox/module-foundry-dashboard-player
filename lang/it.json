@@ -8,6 +8,13 @@
         "Hint": "Lingua usata dall'interfaccia del cruscotto. \"Automatica\" segue la lingua di Foundry. I termini del sistema D&D 5e (abilità, condizioni…) seguono sempre la lingua di Foundry.",
         "Auto": "Automatica (lingua di Foundry)"
       },
+      "Theme": {
+        "Name": "Tema del cruscotto",
+        "Hint": "Schema colori della finestra del cruscotto. \"Automatico\" segue il tema di Foundry.",
+        "Auto": "Automatico (tema di Foundry)",
+        "Dark": "Scuro",
+        "Light": "Chiaro"
+      },
       "AutoOpen": {
         "Name": "Apri al mio turno",
         "Hint": "Apre automaticamente il cruscotto sulla scheda Combattimento quando inizia il turno del tuo personaggio."

@@ -40,6 +40,7 @@ Tutte le azioni passano per l'API di dnd5e (`activity.use()`, `actor.rollSkill()
 ## Impostazioni (per client)
 
 - **Lingua del cruscotto**: Automatica / Italiano / English. Cambia la lingua dell'interfaccia del cruscotto senza ricaricare. I termini del sistema D&D 5e (abilità, condizioni, livelli degli incantesimi) seguono sempre la lingua di Foundry, e così anche i nomi delle impostazioni e della scorciatoia.
+- **Tema del cruscotto**: Automatico / Scuro / Chiaro. Cambia lo schema colori della finestra del cruscotto senza toccare il tema globale di Foundry.
 - **Apri al mio turno**: apre il cruscotto sulla scheda Combattimento quando inizia il tuo turno.
 - **Ricorda posizione finestra**.
 

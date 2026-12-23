@@ -3,12 +3,13 @@ import { loadLanguage } from "./i18n.mjs";
 
 export const SETTINGS = {
   language: "language",
+  theme: "theme",
   autoOpenOnTurn: "autoOpenOnTurn",
   rememberPosition: "rememberPosition",
   position: "position"
 };
 
-export function registerSettings({ onLanguageChange }) {
+export function registerSettings({ onLanguageChange, onThemeChange }) {
   game.settings.register(MODULE_ID, SETTINGS.language, {
     name: "PLAYERDASH.Settings.Language.Name",
     hint: "PLAYERDASH.Settings.Language.Hint",
@@ -25,6 +26,21 @@ export function registerSettings({ onLanguageChange }) {
       await loadLanguage();
       onLanguageChange?.();
     }
+  });
+
+  game.settings.register(MODULE_ID, SETTINGS.theme, {
+    name: "PLAYERDASH.Settings.Theme.Name",
+    hint: "PLAYERDASH.Settings.Theme.Hint",
+    scope: "client",
+    config: true,
+    type: String,
+    default: "auto",
+    choices: {
+      auto: "PLAYERDASH.Settings.Theme.Auto",
+      dark: "PLAYERDASH.Settings.Theme.Dark",
+      light: "PLAYERDASH.Settings.Theme.Light"
+    },
+    onChange: () => onThemeChange?.()
   });
 
   game.settings.register(MODULE_ID, SETTINGS.autoOpenOnTurn, {

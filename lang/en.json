@@ -8,6 +8,13 @@
         "Hint": "Language used by the dashboard interface. \"Automatic\" follows the Foundry language. D&D 5e system terms (skills, conditions…) always follow the Foundry language.",
         "Auto": "Automatic (Foundry language)"
       },
+      "Theme": {
+        "Name": "Dashboard theme",
+        "Hint": "Color scheme of the dashboard window. \"Automatic\" follows the Foundry theme.",
+        "Auto": "Automatic (Foundry theme)",
+        "Dark": "Dark",
+        "Light": "Light"
+      },
       "AutoOpen": {
         "Name": "Open on my turn",
         "Hint": "Automatically open the dashboard on the Combat tab when your character's turn begins."

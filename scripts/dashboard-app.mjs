@@ -187,6 +187,18 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
     this.element.addEventListener("contextmenu", onContextMenu.bind(this));
+    this.applyTheme();
+  }
+
+  /**
+   * Apply the configured color scheme to the dashboard window, independently of the global Foundry theme.
+   * "auto" leaves the window at whatever the client's Foundry theme dictates.
+   */
+  applyTheme() {
+    if ( !this.element ) return;
+    const theme = getSetting(SETTINGS.theme);
+    this.element.classList.remove("themed", "theme-dark", "theme-light");
+    if ( theme !== "auto" ) this.element.classList.add("themed", `theme-${theme}`);
   }
 
   /** @override */

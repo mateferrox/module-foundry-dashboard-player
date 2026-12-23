@@ -3,9 +3,15 @@
   "title": "Player Dashboard",
   "description": "An interactive, clickable dashboard for D&D 5e players: combat overview, attacks, spells, rolls and resources, all at hand.",
   "version": "0.1.1",
+  "url": "https://matteoferron.it",
   "authors": [
     {
-      "name": "Matteo Ferron"
+      "name": "Matteo Ferron",
+      "url": "https://matteoferron.it"
+    },
+    {
+      "name": "Leonida Comberlato",
+      "url": "#"
     }
   ],
   "compatibility": {
