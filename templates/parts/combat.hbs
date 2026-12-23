@@ -54,8 +54,20 @@
             data-tooltip="{{#if used}}{{pdLocalize "PLAYERDASH.Economy.Used"}}{{else}}{{pdLocalize "PLAYERDASH.Economy.Available"}}{{/if}}">
       <i class="fa-solid {{#if used}}fa-circle-xmark{{else}}fa-circle{{/if}}" inert></i>
       <span>{{pdLocalize label}}</span>
+      {{#if options}}<small class="pd-economy-count" data-tooltip="{{optionNames}}">{{options}}</small>{{/if}}
     </button>
     {{/each}}
+  </div>
+  {{#if combat.isMyTurn}}{{#each combat.economy}}{{#if (eq type "bonus")}}{{#if options}}
+  <p class="pd-bonus-conflict">{{pdLocalize "PLAYERDASH.Combat.BonusConflict" count=options}}</p>
+  {{/if}}{{/if}}{{/each}}{{/if}}
+  {{/if}}
+
+  {{#if combat.movement}}
+  <div class="pd-movement" data-tooltip="{{pdLocalize "PLAYERDASH.Combat.MovementHint"}}">
+    <span class="pd-movement-label">{{pdLocalize "PLAYERDASH.Combat.Movement"}}</span>
+    <div class="pd-movement-bar"><span class="pd-movement-fill" style="--pd-pct: {{combat.movement.pct}}%"></span></div>
+    <span class="pd-movement-text">{{combat.movement.remaining}}&hairsp;/&hairsp;{{combat.movement.max}} {{combat.movement.units}}</span>
   </div>
   {{/if}}
 
@@ -77,6 +89,80 @@
     </li>
     {{/each}}
   </ol>
+
+  <section class="pd-group pd-combos">
+    <h3 class="pd-group-title">
+      {{pdLocalize "PLAYERDASH.Combos.Title"}}
+      <button type="button" class="pd-icon-button" data-action="comboAdd" aria-label="{{pdLocalize "PLAYERDASH.Combos.Add"}}">
+        <i class="fa-solid fa-plus" inert></i>
+      </button>
+    </h3>
+
+    {{#unless combos.combos.length}}
+    <p class="pd-combos-empty">{{pdLocalize "PLAYERDASH.Combos.Empty"}}</p>
+    {{/unless}}
+
+    {{#each combos.combos}}
+    <div class="pd-combo" data-combo-id="{{id}}">
+      <div class="pd-combo-header">
+        {{#if editing}}
+        <input type="text" class="pd-combo-name-input" value="{{name}}" data-combo-field="name" data-combo-id="{{id}}"
+               aria-label="{{pdLocalize "PLAYERDASH.Combos.Name"}}">
+        {{else}}
+        <strong class="pd-combo-name">{{name}}</strong>
+        {{/if}}
+        <span class="pd-combo-tools">
+          <button type="button" class="pd-icon-button" data-action="comboToggleEdit"
+                  aria-label="{{pdLocalize "PLAYERDASH.Combos.Edit"}}"><i class="fa-solid fa-pen" inert></i></button>
+          <button type="button" class="pd-icon-button" data-action="comboDelete"
+                  aria-label="{{pdLocalize "PLAYERDASH.Combos.Delete"}}"><i class="fa-solid fa-trash" inert></i></button>
+        </span>
+      </div>
+
+      {{#if editing}}
+      <ol class="pd-combo-steps-edit">
+        {{#each steps}}
+        <li class="pd-combo-step-edit" data-step-id="{{id}}" data-combo-id="{{../id}}">
+          <select data-combo-field="step-activity" data-combo-id="{{../id}}" data-step-id="{{id}}">
+            <option value="custom" {{#unless linked}}selected{{/unless}}>{{pdLocalize "PLAYERDASH.Combos.CustomStep"}}</option>
+            {{#each ../../combos.choices}}
+            <option value="{{itemId}}|{{activityId}}"
+              {{#if (and (eq itemId ../itemId) (eq activityId ../activityId))}}selected{{/if}}>{{label}}</option>
+            {{/each}}
+          </select>
+          <input type="text" class="pd-step-label-input" value="{{label}}" data-combo-field="step-label"
+                 data-combo-id="{{../id}}" data-step-id="{{id}}" placeholder="{{pdLocalize "PLAYERDASH.Combos.StepLabel"}}">
+          <button type="button" class="pd-icon-button" data-action="comboMoveStep" data-combo-id="{{../id}}"
+                  data-step-id="{{id}}" data-direction="-1" aria-label="{{pdLocalize "PLAYERDASH.Combos.MoveUp"}}">
+            <i class="fa-solid fa-arrow-up" inert></i></button>
+          <button type="button" class="pd-icon-button" data-action="comboMoveStep" data-combo-id="{{../id}}"
+                  data-step-id="{{id}}" data-direction="1" aria-label="{{pdLocalize "PLAYERDASH.Combos.MoveDown"}}">
+            <i class="fa-solid fa-arrow-down" inert></i></button>
+          <button type="button" class="pd-icon-button" data-action="comboDeleteStep" data-combo-id="{{../id}}"
+                  data-step-id="{{id}}"
+                  aria-label="{{pdLocalize "PLAYERDASH.Combos.DeleteStep"}}"><i class="fa-solid fa-xmark" inert></i></button>
+        </li>
+        {{/each}}
+      </ol>
+      <button type="button" class="pd-chip" data-action="comboAddStep">
+        <i class="fa-solid fa-plus" inert></i> {{pdLocalize "PLAYERDASH.Combos.AddStep"}}
+      </button>
+      {{else}}
+      <ol class="pd-combo-steps">
+        {{#each steps}}
+        <li>
+          <button type="button" class="pd-combo-step {{#unless linked}}is-text{{/unless}}" data-action="comboStepUse"
+                  data-step-id="{{id}}" data-combo-id="{{../id}}"
+                  {{#unless linked}}data-tooltip="{{pdLocalize "PLAYERDASH.Combos.TextStep"}}"{{/unless}}>
+            <span class="pd-step-num">{{num}}</span> {{label}}
+          </button>
+        </li>
+        {{/each}}
+      </ol>
+      {{/if}}
+    </div>
+    {{/each}}
+  </section>
 
   {{else}}
   <div class="pd-empty">

@@ -5,11 +5,12 @@ export const SETTINGS = {
   language: "language",
   theme: "theme",
   autoOpenOnTurn: "autoOpenOnTurn",
+  tabletMode: "tabletMode",
   rememberPosition: "rememberPosition",
   position: "position"
 };
 
-export function registerSettings({ onLanguageChange, onThemeChange }) {
+export function registerSettings({ onLanguageChange, onThemeChange, onTabletChange }) {
   game.settings.register(MODULE_ID, SETTINGS.language, {
     name: "PLAYERDASH.Settings.Language.Name",
     hint: "PLAYERDASH.Settings.Language.Hint",
@@ -50,6 +51,16 @@ export function registerSettings({ onLanguageChange, onThemeChange }) {
     config: true,
     type: Boolean,
     default: false
+  });
+
+  game.settings.register(MODULE_ID, SETTINGS.tabletMode, {
+    name: "PLAYERDASH.Settings.Tablet.Name",
+    hint: "PLAYERDASH.Settings.Tablet.Hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: () => onTabletChange?.()
   });
 
   game.settings.register(MODULE_ID, SETTINGS.rememberPosition, {

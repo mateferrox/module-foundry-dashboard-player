@@ -2,11 +2,13 @@ import { resolveActor } from "./actor-resolver.mjs";
 import { ALL_PARTS, TEMPLATE_PATH } from "./constants.mjs";
 import { prepareActions } from "./data/actions.mjs";
 import { prepareCombat } from "./data/combat.mjs";
+import { prepareCombos } from "./data/combos.mjs";
 import { prepareHeader } from "./data/header.mjs";
 import { prepareResources } from "./data/resources.mjs";
 import { prepareSpells } from "./data/spells.mjs";
-import { HANDLERS, onContextMenu } from "./handlers.mjs";
+import { HANDLERS, onComboFieldChange, onContextMenu } from "./handlers.mjs";
 import { localize } from "./i18n.mjs";
+import { getPanel, registeredPanels } from "./panels.mjs";
 import { getSetting, setSetting, SETTINGS } from "./settings.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -92,8 +94,12 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   /** Local, client-only UI filters. */
   filters = {
     actions: { equipped: true, available: false },
-    spells: { unprepared: false }
+    spells: { unprepared: false },
+    rolls: { mode: "all" }
   };
+
+  /** Ids of combos currently in edit mode. */
+  editingCombos = new Set();
 
   /** Local action-economy tracker for the current turn. */
   economy = { action: false, bonus: false, reaction: false };
@@ -123,14 +129,19 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     if ( next?.uuid === this.actor?.uuid ) return;
     this.actor = next;
     this.economy = { action: false, bonus: false, reaction: false };
-    if ( render ) this.queueRender(ALL_PARTS);
+    if ( render ) this.queueRender(this.partIds);
+  }
+
+  /** Ids of all parts, including panels registered by other modules. */
+  get partIds() {
+    return [...ALL_PARTS, ...registeredPanels().map(p => p.id)];
   }
 
   /**
    * Queue a debounced re-render of specific parts.
    * @param {string[]} parts
    */
-  queueRender(parts=ALL_PARTS) {
+  queueRender(parts=this.partIds) {
     if ( !this.rendered ) return;
     for ( const p of parts ) this.#pendingParts.add(p);
     this.#debouncedRender();
@@ -158,6 +169,27 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   /* -------------------------------------------- */
 
   /** @override */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+    for ( const panel of registeredPanels() ) {
+      parts[panel.id] = {
+        template: panel.template,
+        scrollable: panel.scrollable,
+        classes: panel.classes
+      };
+    }
+    return parts;
+  }
+
+  /** @override */
+  _getTabsConfig(group) {
+    const config = super._getTabsConfig(group);
+    if ( group !== "primary" ) return config;
+    const external = registeredPanels().map(p => ({ id: p.id, icon: p.icon, label: p.label }));
+    return { ...config, tabs: [...config.tabs, ...external] };
+  }
+
+  /** @override */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     for ( const tab of Object.values(context.tabs ?? {}) ) tab.label = localize(tab.label);
@@ -175,10 +207,19 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     if ( !actor ) return context;
     switch ( partId ) {
       case "header": context.header = prepareHeader(actor); break;
-      case "combat": context.combat = prepareCombat(actor, this.economy); break;
+      case "combat":
+        context.combat = prepareCombat(actor, this.economy);
+        context.combos = prepareCombos(actor, this.editingCombos);
+        break;
       case "actions": context.actions = prepareActions(actor, this.filters.actions); break;
       case "spells": context.spells = prepareSpells(actor, this.filters.spells); break;
-      case "rolls": context.rolls = prepareResources(actor); break;
+      case "rolls": context.rolls = prepareResources(actor, this.filters.rolls); break;
+      default: {
+        const panel = getPanel(partId);
+        if ( panel?.prepareContext ) {
+          context.panel = (await panel.prepareContext(this, context, options)) ?? context.panel;
+        }
+      }
     }
     return context;
   }
@@ -187,7 +228,29 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
     this.element.addEventListener("contextmenu", onContextMenu.bind(this));
+    this.element.addEventListener("change", onComboFieldChange.bind(this));
     this.applyTheme();
+    this.applyTabletMode();
+  }
+
+  /** @override */
+  _getFrameButtons(options) {
+    return [{
+      action: "toggleTablet",
+      icon: "fa-solid fa-tablet-screen-button",
+      label: "PLAYERDASH.Tablet.Toggle"
+    }];
+  }
+
+  /** Toggle the near-fullscreen tablet layout. */
+  async toggleTabletMode() {
+    await setSetting(SETTINGS.tabletMode, !getSetting(SETTINGS.tabletMode));
+    this.applyTabletMode();
+  }
+
+  /** Apply or remove the tablet layout class based on the client setting. */
+  applyTabletMode() {
+    this.element?.classList.toggle("pd-tablet", getSetting(SETTINGS.tabletMode));
   }
 
   /**
@@ -207,6 +270,13 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     const title = this.title;
     const titleEl = this.window?.title;
     if ( titleEl && (titleEl.textContent !== title) ) titleEl.textContent = title;
+
+    // Extension point: let registered panels and listening modules react to renders.
+    for ( const panel of registeredPanels() ) {
+      const element = this.element.querySelector(`[data-application-part="${panel.id}"]`);
+      if ( element ) panel.onRender?.(this, element);
+    }
+    Hooks.callAll("dashboard-player.renderPanels", this, this.element, options);
   }
 
   /** @override */
@@ -245,7 +315,7 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     Hooks.on("updateActor", actor => {
       const a = app();
       if ( !a ) return;
-      if ( a.isShown(actor) ) a.queueRender(ALL_PARTS);
+      if ( a.isShown(actor) ) a.queueRender(a.partIds);
       else if ( game.combat?.combatants.some(c => c.actor?.uuid === actor.uuid) ) a.queueRender(["combat"]);
     });
 
@@ -259,7 +329,7 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     for ( const hook of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"] ) {
       Hooks.on(hook, effect => {
         const a = app();
-        if ( a?.isShown(actorOf(effect)) ) a.queueRender(ALL_PARTS);
+        if ( a?.isShown(actorOf(effect)) ) a.queueRender(a.partIds);
       });
     }
 
@@ -281,7 +351,9 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
 
     Hooks.on("updateToken", (token, changes) => {
       const a = app();
-      if ( ("delta" in changes) && a?.isShown(token.actor) ) a.queueRender(ALL_PARTS);
+      if ( !a?.isShown(token.actor) ) return;
+      if ( "delta" in changes ) a.queueRender(a.partIds);
+      else if ( ["x", "y", "elevation", "_movementHistory"].some(k => k in changes) ) a.queueRender(["combat"]);
     });
 
     Hooks.on("controlToken", () => {

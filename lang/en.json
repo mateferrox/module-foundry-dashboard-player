@@ -19,6 +19,10 @@
         "Name": "Open on my turn",
         "Hint": "Automatically open the dashboard on the Combat tab when your character's turn begins."
       },
+      "Tablet": {
+        "Name": "Tablet mode",
+        "Hint": "Expand the dashboard to fill the screen, without the map. You can also toggle it from the button in the dashboard header."
+      },
       "RememberPosition": {
         "Name": "Remember window position",
         "Hint": "Reopen the dashboard where you left it, with the same size."
@@ -27,6 +31,9 @@
     "Keybinding": {
       "Open": "Toggle Player Dashboard",
       "OpenHint": "Open or close the dashboard of your character."
+    },
+    "Tablet": {
+      "Toggle": "Toggle tablet mode"
     },
     "Warn": {
       "NotOwner": "You do not own this character.",
@@ -70,7 +77,37 @@
       "NotStarted": "Combat not started yet",
       "RollInitiative": "Roll Initiative",
       "EndTurn": "End Turn",
-      "NoCombat": "No active combat."
+      "NoCombat": "No active combat.",
+      "Movement": "Movement",
+      "MovementHint": "Remaining movement this turn, tracked by Foundry when you move your token.",
+      "BonusConflict": "{count} bonus-action options compete for a single slot this turn."
+    },
+    "Modes": {
+      "Label": "Focus mode",
+      "all": "All",
+      "combat": "Combat",
+      "exploration": "Exploration",
+      "social": "Social",
+      "Strengths": "Strengths",
+      "Weaknesses": "Weaknesses"
+    },
+    "Combos": {
+      "Title": "Opening Combos",
+      "Add": "Add combo",
+      "NewName": "New combo",
+      "Name": "Combo name",
+      "Edit": "Edit",
+      "Delete": "Delete combo",
+      "AddStep": "Add step",
+      "CustomStep": "Custom step (text)",
+      "StepLabel": "Step label",
+      "MoveUp": "Move up",
+      "MoveDown": "Move down",
+      "DeleteStep": "Delete step",
+      "TextStep": "Text step: posts to chat",
+      "UnnamedStep": "Step",
+      "Empty": "No combos prepared. Build a sequence of moves to keep ready.",
+      "MissingActivity": "The linked activity is no longer available on this character."
     },
     "Economy": {
       "Label": "Action economy for this turn",

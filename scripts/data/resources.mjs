@@ -23,6 +23,13 @@ function proficiencyIcon(multiplier) {
   return "none";
 }
 
+/** Skills highlighted in each exploration/social focus mode. */
+export const SKILL_MODES = {
+  combat: ["ath", "acr", "itm"],
+  exploration: ["acr", "ath", "ani", "arc", "his", "ins", "inv", "med", "nat", "prc", "slt", "ste", "sur"],
+  social: ["dec", "ins", "itm", "prf", "per"]
+};
+
 function prepareSkills(actor) {
   return Object.entries(actor.system.skills ?? {}).map(([key, skill]) => {
     const config = CONFIG.DND5E.skills[key];
@@ -33,10 +40,31 @@ function prepareSkills(actor) {
       label: game.i18n.localize(config.label),
       ability: game.i18n.localize(ability?.abbreviation ?? skill.ability ?? "").toUpperCase(),
       total: signed(skill.total),
+      numericTotal: Number(skill.total) || 0,
       passive: skill.passive,
       prof: proficiencyIcon(skill.prof?.multiplier ?? skill.value ?? 0)
     };
   }).filter(Boolean).sort((a, b) => a.label.localeCompare(b.label));
+}
+
+/**
+ * Build the focus-mode view: filtered skills plus the strongest/weakest picks of the selected set.
+ * @param {object[]} skills
+ * @param {string} mode  "all" | "combat" | "exploration" | "social"
+ */
+function prepareSkillFocus(skills, mode) {
+  const relevant = (mode === "all") ? skills : skills.filter(s => SKILL_MODES[mode]?.includes(s.key));
+  const sorted = [...relevant].sort((a, b) => b.numericTotal - a.numericTotal);
+  const pick = list => list.slice(0, 2).map(s => ({ label: s.label, total: s.total }));
+  return {
+    mode,
+    skills: relevant,
+    modes: ["all", "combat", "exploration", "social"].map(m => ({
+      id: m, label: `PLAYERDASH.Modes.${m}`, active: m === mode
+    })),
+    strengths: relevant.length ? pick(sorted) : [],
+    weaknesses: relevant.length ? pick([...sorted].reverse()) : []
+  };
 }
 
 function prepareTools(actor) {
@@ -101,11 +129,13 @@ function prepareConditions(actor) {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function prepareResources(actor) {
+export function prepareResources(actor, filters={}) {
   const isCharacter = actor.type === "character";
+  const skills = prepareSkills(actor);
   return {
     abilities: prepareAbilities(actor),
-    skills: prepareSkills(actor),
+    skills,
+    skillFocus: prepareSkillFocus(skills, filters.mode ?? "all"),
     tools: prepareTools(actor),
     resources: prepareItemResources(actor),
     consumables: prepareConsumables(actor),

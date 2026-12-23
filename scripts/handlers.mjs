@@ -1,5 +1,7 @@
+import { MODULE_ID } from "./constants.mjs";
 import { findToken } from "./actor-resolver.mjs";
 import { COMMON_ACTIONS } from "./data/actions.mjs";
+import { getCombos } from "./data/combos.mjs";
 import { localize } from "./i18n.mjs";
 
 /*
@@ -189,8 +191,144 @@ function toggleFilter(event, target) {
   this.render({ parts: [scope] });
 }
 
+function setRollMode(event, target) {
+  this.filters.rolls.mode = target.dataset.mode;
+  this.render({ parts: ["rolls"] });
+}
+
+function toggleTablet() {
+  this.toggleTabletMode();
+}
+
 function openSheet() {
   this.actor?.sheet.render({ force: true });
+}
+
+/* ---------------------------------------------------------------------------
+ * Combos — per-actor prepared sequences stored in the "combos" flag.
+ * ------------------------------------------------------------------------ */
+
+async function updateCombos(actor, mutate) {
+  const combos = foundry.utils.deepClone(getCombos(actor));
+  mutate(combos);
+  await actor.update({ [`flags.${MODULE_ID}.combos`]: combos });
+}
+
+async function comboAdd() {
+  const actor = ownedActor(this);
+  if ( !actor ) return;
+  await updateCombos(actor, combos => {
+    combos.push({ id: foundry.utils.randomID(), name: localize("PLAYERDASH.Combos.NewName"), steps: [] });
+  });
+}
+
+async function comboDelete(event, target) {
+  const actor = ownedActor(this);
+  const id = target.closest("[data-combo-id]")?.dataset.comboId;
+  if ( !actor || !id ) return;
+  await updateCombos(actor, combos => {
+    const index = combos.findIndex(c => c.id === id);
+    if ( index >= 0 ) combos.splice(index, 1);
+  });
+  this.editingCombos.delete(id);
+}
+
+function comboToggleEdit(event, target) {
+  const id = target.closest("[data-combo-id]")?.dataset.comboId;
+  if ( !id ) return;
+  if ( this.editingCombos.has(id) ) this.editingCombos.delete(id);
+  else this.editingCombos.add(id);
+  this.render({ parts: ["combat"] });
+}
+
+async function comboAddStep(event, target) {
+  const actor = ownedActor(this);
+  const id = target.closest("[data-combo-id]")?.dataset.comboId;
+  if ( !actor || !id ) return;
+  await updateCombos(actor, combos => {
+    combos.find(c => c.id === id)?.steps.push({
+      id: foundry.utils.randomID(), itemId: "", activityId: "", label: ""
+    });
+  });
+}
+
+async function comboDeleteStep(event, target) {
+  const actor = ownedActor(this);
+  const { comboId, stepId } = target.closest("[data-step-id]")?.dataset ?? {};
+  if ( !actor || !stepId ) return;
+  await updateCombos(actor, combos => {
+    const combo = combos.find(c => c.id === comboId);
+    const index = combo?.steps.findIndex(s => s.id === stepId);
+    if ( index >= 0 ) combo.steps.splice(index, 1);
+  });
+}
+
+async function comboMoveStep(event, target) {
+  const actor = ownedActor(this);
+  const { comboId, stepId, direction } = target.dataset;
+  const delta = Number(direction) || 0;
+  if ( !actor || !stepId || !delta ) return;
+  await updateCombos(actor, combos => {
+    const combo = combos.find(c => c.id === comboId);
+    const index = combo?.steps.findIndex(s => s.id === stepId);
+    const dest = index + delta;
+    if ( index < 0 || dest < 0 || dest >= combo.steps.length ) return;
+    combo.steps.splice(dest, 0, combo.steps.splice(index, 1)[0]);
+  });
+}
+
+async function comboStepUse(event, target) {
+  const actor = ownedActor(this);
+  const { comboId, stepId } = target.closest("[data-step-id]")?.dataset ?? {};
+  const step = actor && getCombos(actor).find(c => c.id === comboId)?.steps.find(s => s.id === stepId);
+  if ( !step ) return;
+  if ( step.itemId && step.activityId ) {
+    const activity = actor.items.get(step.itemId)?.system.activities?.get(step.activityId);
+    if ( activity ) return activity.use({ event }, { configure: !event.shiftKey });
+    ui.notifications.warn(localize("PLAYERDASH.Combos.MissingActivity"));
+    return;
+  }
+  const label = foundry.utils.escapeHTML(step.label || localize("PLAYERDASH.Combos.UnnamedStep"));
+  await ChatMessage.implementation.create({
+    speaker: ChatMessage.implementation.getSpeaker({ actor }),
+    content: `<div class="player-dashboard-chat"><p><em>${label}</em></p></div>`
+  });
+}
+
+/**
+ * Delegated "change" listener for combo editor fields. Bound once on first render.
+ * @this {PlayerDashboard}
+ */
+export async function onComboFieldChange(event) {
+  const { comboField, comboId, stepId } = event.target.dataset;
+  const actor = this.actor;
+  if ( !comboField || !actor?.isOwner ) return;
+  const value = event.target.value;
+  await updateCombos(actor, combos => {
+    const combo = combos.find(c => c.id === comboId);
+    if ( !combo ) return;
+    const step = stepId ? combo.steps.find(s => s.id === stepId) : null;
+    switch ( comboField ) {
+      case "name": combo.name = value.trim() || combo.name; break;
+      case "step-label": if ( step ) step.label = value.trim(); break;
+      case "step-activity": {
+        if ( !step ) break;
+        if ( value === "custom" ) {
+          step.itemId = step.activityId = "";
+        } else {
+          const [itemId, activityId] = value.split("|");
+          const item = actor.items.get(itemId);
+          const activity = item?.system.activities?.get(activityId);
+          if ( activity ) {
+            step.itemId = itemId;
+            step.activityId = activityId;
+            step.label = `${item.name} — ${activity.name}`;
+          }
+        }
+        break;
+      }
+    }
+  });
 }
 
 export const HANDLERS = {
@@ -198,7 +336,8 @@ export const HANDLERS = {
   rollInitiative, endTurn, panToActor, focusCombatant, deathSave, toggleEconomy,
   spellSlot, endConcentration,
   rollAbility, rollSave, rollSkill, rollTool, adjustUses, rollHitDie, shortRest, longRest,
-  toggleCondition, removeCondition, toggleInspiration, toggleFilter, openSheet
+  toggleCondition, removeCondition, toggleInspiration, toggleFilter, setRollMode, toggleTablet, openSheet,
+  comboAdd, comboDelete, comboToggleEdit, comboAddStep, comboDeleteStep, comboMoveStep, comboStepUse
 };
 
 /**

@@ -19,6 +19,10 @@
         "Name": "Apri al mio turno",
         "Hint": "Apre automaticamente il cruscotto sulla scheda Combattimento quando inizia il turno del tuo personaggio."
       },
+      "Tablet": {
+        "Name": "Modalità tablet",
+        "Hint": "Espandi il cruscotto a tutto schermo, senza la mappa. Puoi attivarla anche dal pulsante nell'intestazione del cruscotto."
+      },
       "RememberPosition": {
         "Name": "Ricorda posizione finestra",
         "Hint": "Riapre il cruscotto dove l'avevi lasciato, con le stesse dimensioni."
@@ -27,6 +31,9 @@
     "Keybinding": {
       "Open": "Apri/chiudi il Cruscotto del Giocatore",
       "OpenHint": "Apre o chiude il cruscotto del tuo personaggio."
+    },
+    "Tablet": {
+      "Toggle": "Attiva/disattiva modalità tablet"
     },
     "Warn": {
       "NotOwner": "Non possiedi questo personaggio.",
@@ -70,7 +77,37 @@
       "NotStarted": "Combattimento non ancora iniziato",
       "RollInitiative": "Tira Iniziativa",
       "EndTurn": "Fine Turno",
-      "NoCombat": "Nessun combattimento attivo."
+      "NoCombat": "Nessun combattimento attivo.",
+      "Movement": "Movimento",
+      "MovementHint": "Movimento residuo in questo turno, calcolato da Foundry quando muovi il token.",
+      "BonusConflict": "{count} opzioni di azione bonus si contendono un unico slot in questo turno."
+    },
+    "Modes": {
+      "Label": "Modalità",
+      "all": "Tutte",
+      "combat": "Combattimento",
+      "exploration": "Esplorazione",
+      "social": "Sociale",
+      "Strengths": "Punti di forza",
+      "Weaknesses": "Punti deboli"
+    },
+    "Combos": {
+      "Title": "Combo di apertura",
+      "Add": "Aggiungi combo",
+      "NewName": "Nuova combo",
+      "Name": "Nome combo",
+      "Edit": "Modifica",
+      "Delete": "Elimina combo",
+      "AddStep": "Aggiungi passo",
+      "CustomStep": "Passo personalizzato (testo)",
+      "StepLabel": "Etichetta passo",
+      "MoveUp": "Sposta su",
+      "MoveDown": "Sposta giù",
+      "DeleteStep": "Elimina passo",
+      "TextStep": "Passo testuale: pubblica in chat",
+      "UnnamedStep": "Passo",
+      "Empty": "Nessuna combo preparata. Crea una sequenza di mosse da tenere pronta.",
+      "MissingActivity": "L'attività collegata non è più disponibile su questo personaggio."
     },
     "Economy": {
       "Label": "Economia delle azioni per questo turno",

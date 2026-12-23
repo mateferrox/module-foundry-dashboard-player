@@ -933,3 +933,239 @@
 .player-dashboard-chat h3 {
   margin: 0 0 0.25rem;
 }
+
+/* --------------------------------------------------------------------------
+   Remaining movement
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-movement {
+  display: flex;
+  align-items: center;
+  gap: var(--pd-gap);
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface, color-mix(in oklab, var(--pd-text) 6%, transparent));
+}
+
+.player-dashboard .pd-movement-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.player-dashboard .pd-movement-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--pd-text) 12%, transparent);
+}
+
+.player-dashboard .pd-movement-fill {
+  display: block;
+  height: 100%;
+  width: var(--pd-pct, 0%);
+  background: var(--pd-action);
+  transition: width 0.3s ease;
+}
+
+.player-dashboard .pd-movement-text {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Economy option counts + bonus-action conflict
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-economy-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.1rem 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--pd-text) 15%, transparent);
+}
+
+.player-dashboard .pd-bonus-conflict {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid var(--pd-bonus);
+  border-radius: 0 var(--pd-radius) var(--pd-radius) 0;
+  background: color-mix(in oklab, var(--pd-bonus) 12%, transparent);
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Combos
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-combos-empty {
+  margin: 0;
+  opacity: 0.7;
+  font-size: 0.85rem;
+}
+
+.player-dashboard .pd-combo {
+  border: 1px solid color-mix(in oklab, var(--pd-text) 15%, transparent);
+  border-radius: var(--pd-radius);
+  padding: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.player-dashboard .pd-combo-header {
+  display: flex;
+  align-items: center;
+  gap: var(--pd-gap);
+  margin-bottom: 0.3rem;
+}
+
+.player-dashboard .pd-combo-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-dashboard .pd-combo-name-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-dashboard .pd-combo-tools {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.player-dashboard .pd-combo-steps,
+.player-dashboard .pd-combo-steps-edit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.player-dashboard .pd-combo-step {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--pd-radius);
+  border: 1px solid color-mix(in oklab, var(--pd-text) 15%, transparent);
+  background: color-mix(in oklab, var(--pd-text) 5%, transparent);
+  text-align: left;
+  cursor: pointer;
+}
+
+.player-dashboard .pd-combo-step:hover {
+  border-color: var(--pd-accent);
+}
+
+.player-dashboard .pd-combo-step.is-text {
+  font-style: italic;
+  border-style: dashed;
+}
+
+.player-dashboard .pd-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--pd-accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.player-dashboard .pd-combo-step-edit {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.player-dashboard .pd-combo-step-edit select {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-dashboard .pd-step-label-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Focus modes (exploration / social)
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.player-dashboard .pd-modes .pd-chip.is-active {
+  border-color: var(--pd-accent);
+  background: color-mix(in oklab, var(--pd-accent) 18%, transparent);
+}
+
+.player-dashboard .pd-focus-summary {
+  display: flex;
+  gap: var(--pd-gap);
+  margin-bottom: 0.5rem;
+}
+
+.player-dashboard .pd-focus-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--pd-radius);
+  background: color-mix(in oklab, var(--pd-text) 6%, transparent);
+}
+
+.player-dashboard .pd-focus-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.player-dashboard .pd-tone-good { color: var(--pd-success); }
+.player-dashboard .pd-tone-bad { color: var(--pd-danger); }
+
+.player-dashboard .pd-focus-skill {
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Tablet mode: near-fullscreen overlay without the map
+   -------------------------------------------------------------------------- */
+
+.player-dashboard.pd-tablet {
+  position: fixed;
+  inset: 1rem !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none;
+  max-height: none;
+  z-index: var(--z-index-app, 100);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+.player-dashboard.pd-tablet .window-content {
+  font-size: 1.05rem;
+}
+
+.player-dashboard.pd-tablet .pd-abilities {
+  grid-template-columns: repeat(6, 1fr);
+}

@@ -1,6 +1,7 @@
 import { MODULE_ID } from "./constants.mjs";
 import PlayerDashboard from "./dashboard-app.mjs";
 import { loadLanguage, localize, registerHelpers } from "./i18n.mjs";
+import { registerPanel, unregisterPanel } from "./panels.mjs";
 import { registerSettings } from "./settings.mjs";
 
 const isSupported = () => game.system?.id === "dnd5e";
@@ -14,7 +15,8 @@ Hooks.once("init", () => {
       if ( app?.rendered ) app.render({ window: { title: app.title } });
       ui.controls?.render();
     },
-    onThemeChange: () => PlayerDashboard.instance?.applyTheme()
+    onThemeChange: () => PlayerDashboard.instance?.applyTheme(),
+    onTabletChange: () => PlayerDashboard.instance?.applyTabletMode()
   });
   registerHelpers();
 
@@ -41,6 +43,9 @@ Hooks.once("ready", async () => {
     open: options => PlayerDashboard.open(options),
     toggle: () => PlayerDashboard.toggle(),
     close: () => PlayerDashboard.instance?.close(),
+    registerPanel,
+    unregisterPanel,
+    render: parts => PlayerDashboard.instance?.queueRender(parts),
     get app() {
       return PlayerDashboard.instance;
     }

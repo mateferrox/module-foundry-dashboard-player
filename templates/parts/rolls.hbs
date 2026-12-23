@@ -23,8 +23,30 @@
 
   <section class="pd-group">
     <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.Skills"}}</h3>
+    <div class="pd-modes" role="group" aria-label="{{pdLocalize "PLAYERDASH.Modes.Label"}}">
+      {{#each rolls.skillFocus.modes}}
+      <button type="button" class="pd-chip {{#if active}}is-active{{/if}}" data-action="setRollMode"
+              data-mode="{{id}}" aria-pressed="{{active}}">{{pdLocalize label}}</button>
+      {{/each}}
+    </div>
+    {{#unless (eq rolls.skillFocus.mode "all")}}
+    <div class="pd-focus-summary">
+      <div class="pd-focus-col">
+        <span class="pd-focus-title pd-tone-good">{{pdLocalize "PLAYERDASH.Modes.Strengths"}}</span>
+        {{#each rolls.skillFocus.strengths}}
+        <span class="pd-focus-skill">{{label}} <b>{{total}}</b></span>
+        {{/each}}
+      </div>
+      <div class="pd-focus-col">
+        <span class="pd-focus-title pd-tone-bad">{{pdLocalize "PLAYERDASH.Modes.Weaknesses"}}</span>
+        {{#each rolls.skillFocus.weaknesses}}
+        <span class="pd-focus-skill">{{label}} <b>{{total}}</b></span>
+        {{/each}}
+      </div>
+    </div>
+    {{/unless}}
     <ul class="pd-skills">
-      {{#each rolls.skills}}
+      {{#each rolls.skillFocus.skills}}
       <li>
         <button type="button" class="pd-skill" data-action="rollSkill" data-skill="{{key}}"
                 data-tooltip="{{pdLocalize "PLAYERDASH.Rolls.Passive" value=passive}}">
