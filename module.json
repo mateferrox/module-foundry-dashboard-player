@@ -1,7 +1,7 @@
 {
   "id": "dashboard-player",
   "title": "Player Dashboard",
-  "description": "An interactive, clickable dashboard for D&D 5e players: combat overview, attacks, spells, rolls and resources, all at hand.",
+  "description": "An interactive, clickable dashboard for D&amp;D 5e players: combat overview, attacks, spells, rolls and resources, all at hand.",
   "version": "0.3.0",
   "manifest": "https://github.com/mateferrox/module-foundry-dashboard-player/releases/latest/download/module.json",
   "readme": "https://github.com/mateferrox/module-foundry-dashboard-player/blob/main/README.md",
@@ -10,11 +10,13 @@
   "authors": [
     {
       "name": "Matteo Ferron",
-      "url": "https://matteoferron.it"
+      "url": "https://matteoferron.it",
+      "flags": {}
     },
     {
       "name": "Leonida Comberlato",
-      "url": "#"
+      "url": "#",
+      "flags": {}
     }
   ],
   "compatibility": {
@@ -36,18 +38,24 @@
     "scripts/main.mjs"
   ],
   "styles": [
-    "styles/dashboard.css"
+    {
+      "src": "styles/dashboard.css"
+    }
   ],
   "languages": [
     {
       "lang": "en",
       "name": "English",
-      "path": "lang/en.json"
+      "path": "lang/en.json",
+      "flags": {}
     },
     {
       "lang": "it",
       "name": "Italiano",
-      "path": "lang/it.json"
+      "path": "lang/it.json",
+      "flags": {}
     }
-  ]
+  ],
+  "download": "https://github.com/mateferrox/module-foundry-dashboard-player/releases/download/v0.3.0/dashboard-player.zip",
+  "flags": {}
 }
