@@ -1206,3 +1206,104 @@
   font-size: 0.85rem;
   line-height: 1.5;
 }
+
+/* --------------------------------------------------------------------------
+   Mode selector (combat / exploration / social)
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-mode-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.player-dashboard .pd-mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--pd-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.player-dashboard .pd-mode-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: auto;
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.player-dashboard .pd-mode-button + .pd-mode-button {
+  border-inline-start: 1px solid var(--pd-border);
+}
+
+.player-dashboard .pd-mode-button.is-active {
+  background: color-mix(in oklab, var(--pd-accent) 24%, transparent);
+  font-weight: 700;
+}
+
+/* Disabled because the mode is dictated elsewhere: keep the active one readable. */
+.player-dashboard .pd-mode-button:disabled { cursor: default; }
+.player-dashboard .pd-mode-button.is-active:disabled { opacity: 1; }
+
+.player-dashboard .pd-mode-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--pd-text-muted);
+}
+
+.player-dashboard .pd-mode-force {
+  margin-inline-start: auto;
+}
+
+/* --------------------------------------------------------------------------
+   External panels (registered by other modules)
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-ext-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pd-gap);
+}
+
+.player-dashboard .pd-ext-panel:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Kiosk mode: the dashboard is the whole screen (tablet second screen)
+   -------------------------------------------------------------------------- */
+
+body.pd-kiosk #ui-left,
+body.pd-kiosk #ui-right,
+body.pd-kiosk #ui-bottom,
+body.pd-kiosk #board,
+body.pd-kiosk #hud,
+body.pd-kiosk #camera-views,
+body.pd-kiosk #pause {
+  display: none !important;
+}
+
+.player-dashboard.pd-kiosk-app.pd-tablet {
+  inset: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.player-dashboard.pd-kiosk-app .window-header [data-action="close"] {
+  display: none;
+}
+
+.player-dashboard.pd-kiosk-app .pd-mode-button {
+  padding: 0.4rem 1rem;
+  font-size: 1rem;
+}

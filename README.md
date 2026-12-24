@@ -6,6 +6,10 @@ Ogni giocatore vede **solo il proprio personaggio**: se interpreti Perton vedi s
 
 ## Funzionalità
 
+- **Modalità del cruscotto** (nell'intestazione): *Combattimento*, *Esplorazione*, *Sociale*.
+  - in un combattimento attivo a cui partecipi il cruscotto passa da solo a *Combattimento*;
+  - fuori dal combattimento scegli tu la modalità; la scheda Tiri si allinea alla modalità scelta;
+  - il GM può **imporre una modalità a tutti** (*Imponi a tutti* / *Sblocca*): i cruscotti dei giocatori si aggiornano in tempo reale.
 - **Intestazione**: ritratto (clic per selezionare e centrare il token), PF con barra e PF temporanei, CA, velocità, iniziativa, ispirazione (attivabile al clic), concentrazione (clic per interromperla) e condizioni attive (clic per rimuoverle).
 - **Combattimento**:
   - ordine d'iniziativa e turno corrente; ai giocatori non compaiono i combattenti nascosti e la salute dei PNG è solo una stima;
@@ -49,7 +53,18 @@ Tutte le azioni passano per l'API di dnd5e (`activity.use()`, `actor.rollSkill()
 - **Tema del cruscotto**: Automatico / Scuro / Chiaro. Cambia lo schema colori della finestra del cruscotto senza toccare il tema globale di Foundry.
 - **Apri al mio turno**: apre il cruscotto sulla scheda Combattimento quando inizia il tuo turno.
 - **Modalità tablet**: espande il cruscotto quasi a tutto schermo, senza la mappa. Si attiva dalle impostazioni o dal pulsante (icona tablet) nell'intestazione della finestra.
+- **Modalità kiosk (secondo schermo)**: vedi sotto. Richiede il ricaricamento.
 - **Ricorda posizione finestra**.
+- **Modalità debug**: log dettagliati nella console del browser (render, stato, modalità, pannelli). Per sviluppatori.
+
+## Modalità kiosk (tablet)
+
+Pensata per il gioco ibrido: Foundry proiettato al tavolo e un tablet per giocatore che mostra **solo il cruscotto**, a tutto schermo, sincronizzato in tempo reale (la sincronizzazione la fa Foundry).
+
+- Si attiva in tre modi: dal pulsante (icona schermo) nell'intestazione del cruscotto, dall'impostazione *Modalità kiosk* per quel client, oppure aprendo Foundry con `?dashboard=kiosk` nell'indirizzo (es. `https://il-tuo-server/game?dashboard=kiosk`) dopo aver fatto login.
+- Mappa e interfaccia di Foundry vengono nascoste; restano le notifiche e le finestre di configurazione dei tiri. Il canvas resta caricato, quindi movimento e token funzionano normalmente.
+- Il cruscotto non si può chiudere; per uscire usa il pulsante nell'intestazione (oppure `?dashboard=off`).
+- Foundry ammette una sola sessione per utente: per usare tablet e PC insieme serve un secondo utente Foundry per giocatore, con lo stesso personaggio assegnato (o i permessi di proprietario).
 
 ## Installazione
 
@@ -61,9 +76,14 @@ Tutte le azioni passano per l'API di dnd5e (`activity.use()`, `actor.rollSkill()
 
 ### Per sviluppatori
 
-```bash
-ln -s "$(pwd)" "$HOME/Library/Application Support/FoundryVTT/Data/modules/dashboard-player"
-```
+Per provare il modulo in locale nell'app di Foundry senza impacchettarlo:
+
+1. `npm run dev:status` → crea `dev.config.json` (non versionato) e mostra lo stato del collegamento.
+2. In `dev.config.json` imposta `"debug": true` (`foundryDataPath` opzionale: `null` = percorso di default del sistema operativo; si può usare anche la variabile `FOUNDRY_DATA`).
+3. `npm run dev:link` → crea il symlink `Data/modules/dashboard-player` → questa cartella. Riavvia Foundry.
+4. Con `"debug": false`, `npm run dev:link` rimuove il symlink (solo se punta a questa cartella).
+
+Se in `Data/modules/dashboard-player` c'è già una cartella reale (es. installata da manifest) lo script non tocca nulla e indica il comando per spostarla a mano. Lo script non ha dipendenze (serve solo Node) e non finisce nello zip di release.
 
 Il personaggio dei giocatori si assegna in *Configurazione Utente → Personaggio*.
 
@@ -105,10 +125,60 @@ api.registerPanel({
 });
 ```
 
-- `api.registerPanel(def)` → registra un pannello/scheda. Registra in `Hooks.once("ready")` o dopo, così l'API esiste già.
+### Pannelli dentro le schede esistenti
+
+Con `tab` il pannello non crea una scheda nuova ma viene inserito dentro una scheda esistente (`combat`, `actions`, `spells`, `rolls`, `changelog` o l'id di un altro pannello esterno). Al posto del template si può usare una funzione `render`:
+
+```js
+api.registerPanel({
+  id: "advisor.combat",
+  tab: "combat",                 // scheda ospite
+  position: "top",               // "top" | "bottom"
+  modes: ["combat"],             // opzionale: mostra il pannello solo in queste modalità
+  render: (actor, state, app) => {
+    const el = document.createElement("div");
+    el.className = "pd-card";
+    el.textContent = `Slot residui: ${state.slots.map(s => `${s.value}/${s.max}`).join(" · ")}`;
+    return el;                   // HTMLElement o stringa HTML (anche async)
+  }
+});
+```
+
+`modes` vale anche per i pannelli-scheda: la scheda compare solo nelle modalità indicate.
+
+### Stato condiviso
+
+Il cruscotto passa ai pannelli lo stato che ha già calcolato, così gli altri moduli non devono ricalcolarlo:
+`render(actor, state)`, `onRender(app, element, state)`, `context.state` in `prepareContext` e nei template.
+
+```js
+{
+  actorId, actorUuid, name,
+  mode, modeSource,              // "combat"|"exploration"|"social", "gm"|"combat"|"user"
+  hp: { value, max, temp }, ac,
+  slots: [{ key, value, max }],
+  resources: [{ itemId, name, type, value, max, empty }],
+  economy: { action, bonus, reaction },          // consumate in questo turno
+  concentration: { active, names },
+  conditions: ["prone", …],
+  combat: { active, started, round, isCombatant, isMyTurn, currentName },
+  movement: { used, max, remaining, pct, units } | null
+}
+```
+
+Lo stato è un oggetto JSON congelato (sola lettura).
+
+### Riferimento API e hook
+
+- `api.registerPanel(def)` → registra un pannello/scheda. Registra in `Hooks.once("dashboard-player.ready")` (o in `ready` e dopo), così l'API esiste già.
 - `api.unregisterPanel(id)` → rimuove il pannello.
 - `api.render(parts?)` → forza il re-render di alcune parti (o di tutte).
-- Hook `dashboard-player.renderPanels` → `Hooks.on("dashboard-player.renderPanels", (app, element, options) => …)` chiamato dopo ogni render del cruscotto.
+- `api.getState(actor?)` → stato corrente (funziona anche a cruscotto chiuso).
+- `api.getMode(actor?)` / `api.setMode(mode, { force })` → legge o cambia la modalità; `force: true` (solo GM) la impone a tutti, `setMode("", { force: true })` la sblocca.
+- `api.kiosk`, `api.enterKiosk()`, `api.exitKiosk()`, `api.debug`.
+- Hook `dashboard-player.renderPanels` → `(app, element, options, { app, actor, state, mode, tab, parts, html })`, chiamato dopo ogni render.
+- Hook `dashboard-player.stateChanged` → `(state, previousState, app)`, quando lo stato cambia fra un render e l'altro.
+- Hook `dashboard-player.modeChanged` → `(mode, previousMode, app)`.
 
 Vantaggio: i pannelli di altri moduli sopravvivono agli aggiornamenti di `dashboard-player` e viceversa.
 
@@ -124,8 +194,11 @@ scripts/
   dashboard-app.mjs   ApplicationV2 + re-render mirato
   handlers.mjs        azioni al clic → API dnd5e
   panels.mjs          registro dei pannelli esterni (API per altri moduli)
-  data/               preparazione dati per ogni sezione (incluse combo e modalità)
+  kiosk.mjs           modalità kiosk (secondo schermo)
+  debug.mjs           log della modalità debug
+  data/               preparazione dati per ogni sezione (incluse combo, modalità e stato condiviso)
 templates/parts/      template Handlebars
 styles/dashboard.css
 lang/en.json, lang/it.json
+tools/dev-link.mjs    symlink di sviluppo (non incluso nella release)
 ```

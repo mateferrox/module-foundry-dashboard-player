@@ -2,7 +2,9 @@ import { MODULE_ID } from "./constants.mjs";
 import { findToken } from "./actor-resolver.mjs";
 import { COMMON_ACTIONS } from "./data/actions.mjs";
 import { getCombos } from "./data/combos.mjs";
+import { resolveMode, setMode as applyMode } from "./data/mode.mjs";
 import { localize } from "./i18n.mjs";
+import { enterKiosk as startKiosk, exitKiosk as leaveKiosk } from "./kiosk.mjs";
 
 /*
  * Click handlers for the dashboard. Every handler runs with `this` bound to the PlayerDashboard instance and
@@ -200,6 +202,30 @@ function toggleTablet() {
   this.toggleTabletMode();
 }
 
+async function setMode(event, target) {
+  const mode = target.dataset.mode;
+  const { source } = resolveMode(this.actor);
+  if ( source === "gm" ) {
+    if ( !game.user.isGM ) return ui.notifications.info(localize("PLAYERDASH.Mode.LockedByGM"));
+    return applyMode(mode, { force: true });
+  }
+  await applyMode(mode);
+}
+
+async function toggleForceMode() {
+  if ( !game.user.isGM ) return;
+  const { mode, source } = resolveMode(this.actor);
+  await applyMode(source === "gm" ? "" : mode, { force: true });
+}
+
+function exitKiosk() {
+  return leaveKiosk();
+}
+
+function enterKiosk() {
+  return startKiosk();
+}
+
 function openSheet() {
   this.actor?.sheet.render({ force: true });
 }
@@ -337,6 +363,7 @@ export const HANDLERS = {
   spellSlot, endConcentration,
   rollAbility, rollSave, rollSkill, rollTool, adjustUses, rollHitDie, shortRest, longRest,
   toggleCondition, removeCondition, toggleInspiration, toggleFilter, setRollMode, toggleTablet, openSheet,
+  setMode, toggleForceMode, exitKiosk, enterKiosk,
   comboAdd, comboDelete, comboToggleEdit, comboAddStep, comboDeleteStep, comboMoveStep, comboStepUse
 };
 

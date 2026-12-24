@@ -26,6 +26,14 @@
       "RememberPosition": {
         "Name": "Remember window position",
         "Hint": "Reopen the dashboard where you left it, with the same size."
+      },
+      "Kiosk": {
+        "Name": "Kiosk mode (second screen)",
+        "Hint": "Show only the dashboard, full screen, without map or Foundry interface: meant for a tablet logged in as its own Foundry user. Also available by opening Foundry with ?dashboard=kiosk in the address. Requires a reload."
+      },
+      "Debug": {
+        "Name": "Debug mode",
+        "Hint": "Log renders, state changes, mode changes and panel registrations to the browser console. For module developers."
       }
     },
     "Keybinding": {
@@ -34,6 +42,10 @@
     },
     "Tablet": {
       "Toggle": "Toggle tablet mode"
+    },
+    "Kiosk": {
+      "Enter": "Enter kiosk mode (dashboard only, full screen)",
+      "Exit": "Exit kiosk mode"
     },
     "Warn": {
       "NotOwner": "You do not own this character.",
@@ -94,6 +106,18 @@
       "social": "Social",
       "Strengths": "Strengths",
       "Weaknesses": "Weaknesses"
+    },
+    "Mode": {
+      "Label": "Dashboard mode",
+      "Auto": "Auto (combat)",
+      "AutoHint": "You are in an active combat: the dashboard switches to Combat automatically.",
+      "Forced": "Set by the GM",
+      "ForcedHint": "The GM has set this mode for everyone.",
+      "ForceAll": "Impose on all",
+      "ForceAllHint": "Impose the current mode on every player's dashboard.",
+      "Release": "Release",
+      "ReleaseHint": "Let each player choose their own mode again.",
+      "LockedByGM": "The GM has set the mode for everyone."
     },
     "Combos": {
       "Title": "Opening Combos",

@@ -62,6 +62,35 @@
     </ul>
     {{/if}}
   </div>
+
+  <div class="pd-mode-bar pd-mode-source-{{modeSelector.source}}">
+    <div class="pd-mode-switch" role="group" aria-label="{{pdLocalize "PLAYERDASH.Mode.Label"}}">
+      {{#each modeSelector.modes}}
+      <button type="button" class="pd-mode-button {{#if active}}is-active{{/if}}" data-action="setMode" data-mode="{{id}}"
+              aria-pressed="{{active}}" {{#if (or ../modeSelector.locked ../modeSelector.isAuto)}}disabled{{/if}}>
+        <i class="fa-solid {{#if (eq id "combat")}}fa-swords{{else if (eq id "exploration")}}fa-compass{{else}}fa-comments{{/if}}" inert></i>
+        <span>{{pdLocalize label}}</span>
+      </button>
+      {{/each}}
+    </div>
+    {{#if modeSelector.isAuto}}
+    <span class="pd-mode-note" data-tooltip="{{pdLocalize "PLAYERDASH.Mode.AutoHint"}}">
+      <i class="fa-solid fa-wand-magic-sparkles" inert></i> {{pdLocalize "PLAYERDASH.Mode.Auto"}}
+    </span>
+    {{else if modeSelector.isForced}}
+    <span class="pd-mode-note" data-tooltip="{{pdLocalize "PLAYERDASH.Mode.ForcedHint"}}">
+      <i class="fa-solid fa-lock" inert></i> {{pdLocalize "PLAYERDASH.Mode.Forced"}}
+    </span>
+    {{/if}}
+    {{#if modeSelector.canForce}}
+    <button type="button" class="pd-chip pd-mode-force {{#if modeSelector.isForced}}is-active{{/if}}" data-action="toggleForceMode"
+            aria-pressed="{{modeSelector.isForced}}"
+            data-tooltip="{{#if modeSelector.isForced}}{{pdLocalize "PLAYERDASH.Mode.ReleaseHint"}}{{else}}{{pdLocalize "PLAYERDASH.Mode.ForceAllHint"}}{{/if}}">
+      <i class="fa-solid {{#if modeSelector.isForced}}fa-lock{{else}}fa-lock-open{{/if}}" inert></i>
+      {{#if modeSelector.isForced}}{{pdLocalize "PLAYERDASH.Mode.Release"}}{{else}}{{pdLocalize "PLAYERDASH.Mode.ForceAll"}}{{/if}}
+    </button>
+    {{/if}}
+  </div>
   {{else}}
   <div class="pd-empty">
     <i class="fa-solid fa-user-slash" inert></i>

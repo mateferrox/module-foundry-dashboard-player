@@ -26,6 +26,14 @@
       "RememberPosition": {
         "Name": "Ricorda posizione finestra",
         "Hint": "Riapre il cruscotto dove l'avevi lasciato, con le stesse dimensioni."
+      },
+      "Kiosk": {
+        "Name": "Modalità kiosk (secondo schermo)",
+        "Hint": "Mostra solo il cruscotto, a tutto schermo, senza mappa né interfaccia di Foundry: pensata per un tablet collegato con un proprio utente Foundry. Si attiva anche aprendo Foundry con ?dashboard=kiosk nell'indirizzo. Richiede il ricaricamento."
+      },
+      "Debug": {
+        "Name": "Modalità debug",
+        "Hint": "Scrive nella console del browser render, cambi di stato, cambi di modalità e registrazioni dei pannelli. Per chi sviluppa moduli."
       }
     },
     "Keybinding": {
@@ -34,6 +42,10 @@
     },
     "Tablet": {
       "Toggle": "Attiva/disattiva modalità tablet"
+    },
+    "Kiosk": {
+      "Enter": "Entra in modalità kiosk (solo cruscotto, a tutto schermo)",
+      "Exit": "Esci dalla modalità kiosk"
     },
     "Warn": {
       "NotOwner": "Non possiedi questo personaggio.",
@@ -94,6 +106,18 @@
       "social": "Sociale",
       "Strengths": "Punti di forza",
       "Weaknesses": "Punti deboli"
+    },
+    "Mode": {
+      "Label": "Modalità del cruscotto",
+      "Auto": "Auto (combattimento)",
+      "AutoHint": "Sei in un combattimento attivo: il cruscotto passa in automatico a Combattimento.",
+      "Forced": "Impostata dal GM",
+      "ForcedHint": "Il GM ha impostato questa modalità per tutti.",
+      "ForceAll": "Imponi a tutti",
+      "ForceAllHint": "Imponi la modalità corrente sul cruscotto di tutti i giocatori.",
+      "Release": "Sblocca",
+      "ReleaseHint": "Lascia di nuovo che ogni giocatore scelga la propria modalità.",
+      "LockedByGM": "Il GM ha impostato la modalità per tutti."
     },
     "Combos": {
       "Title": "Combo di apertura",

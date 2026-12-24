@@ -7,6 +7,21 @@ import { MODULE_ID } from "../constants.mjs";
  */
 export const CHANGELOG = [
   {
+    version: "0.3.0",
+    date: "2026-12-24",
+    changes: [
+      "Added dashboard modes (combat/exploration/social) in the header: combat switches on automatically in an active combat",
+      "Added GM mode lock: the GM can impose a mode on every player's dashboard in real time",
+      "Added kiosk mode for a tablet second screen: dashboard only, full screen, via ?dashboard=kiosk or a client setting",
+      "Panel API: panels can be injected inside existing tabs (tab + position) and rendered with a render() function",
+      "Panel API: panels can be limited to specific modes",
+      "Added shared state snapshot for other modules: api.getState() and the dashboard-player.stateChanged hook",
+      "Added dashboard-player.modeChanged hook, api.getMode()/setMode(), richer renderPanels hook payload",
+      "Added Debug mode client setting (verbose console logging)",
+      "Developer tooling: npm run dev:link symlinks the repository into the local Foundry data folder"
+    ]
+  },
+  {
     version: "0.2.0",
     date: "2026-12-23",
     changes: [

@@ -1,6 +1,11 @@
+import { resolveActor } from "./actor-resolver.mjs";
 import { MODULE_ID } from "./constants.mjs";
 import PlayerDashboard from "./dashboard-app.mjs";
+import { inCombat, resolveMode, setMode } from "./data/mode.mjs";
+import { prepareState } from "./data/state.mjs";
+import { debugLog, isDebug } from "./debug.mjs";
 import { loadLanguage, localize, registerHelpers } from "./i18n.mjs";
+import { detectKiosk, enterKiosk, exitKiosk } from "./kiosk.mjs";
 import { registerPanel, unregisterPanel } from "./panels.mjs";
 import { registerSettings } from "./settings.mjs";
 
@@ -16,9 +21,13 @@ Hooks.once("init", () => {
       ui.controls?.render();
     },
     onThemeChange: () => PlayerDashboard.instance?.applyTheme(),
-    onTabletChange: () => PlayerDashboard.instance?.applyTabletMode()
+    onTabletChange: () => PlayerDashboard.instance?.applyTabletMode(),
+    onModeChange: () => PlayerDashboard.instance?.queueRender(["header"])
   });
   registerHelpers();
+
+  PlayerDashboard.kiosk = detectKiosk();
+  if ( PlayerDashboard.kiosk ) document.body.classList.add("pd-kiosk");
 
   game.keybindings.register(MODULE_ID, "openDashboard", {
     name: "PLAYERDASH.Keybinding.Open",
@@ -46,12 +55,32 @@ Hooks.once("ready", async () => {
     registerPanel,
     unregisterPanel,
     render: parts => PlayerDashboard.instance?.queueRender(parts),
+    getState: actor => {
+      const app = PlayerDashboard.instance;
+      actor ??= app?.actor ?? resolveActor();
+      return prepareState(actor, app?.isShown(actor) ? app.economy : null);
+    },
+    getMode: actor => resolveMode(actor ?? PlayerDashboard.instance?.actor ?? resolveActor()).mode,
+    setMode,
+    get kiosk() {
+      return PlayerDashboard.kiosk;
+    },
+    exitKiosk,
+    enterKiosk,
+    get debug() {
+      return isDebug();
+    },
     get app() {
       return PlayerDashboard.instance;
     }
   };
   game.modules.get(MODULE_ID).api = api;
+  debugLog("API ready", api);
   Hooks.callAll(`${MODULE_ID}.ready`, api);
+
+  if ( PlayerDashboard.kiosk ) {
+    await PlayerDashboard.open(inCombat(resolveActor()) ? { tab: "combat" } : {});
+  }
 });
 
 Hooks.on("getSceneControlButtons", controls => {

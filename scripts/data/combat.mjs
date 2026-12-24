@@ -25,7 +25,7 @@ function healthOf(combatant) {
  * Remaining movement for the actor's token this turn, from the v14 movement history.
  * @param {Actor} actor
  */
-function movementRemaining(actor) {
+export function movementRemaining(actor) {
   const token = findToken(actor);
   const walk = actor.system.attributes?.movement?.speeds?.walk;
   if ( !token || !Number.isFinite(walk) ) return null;

@@ -1,0 +1,10 @@
+{
+  "name": "dashboard-player",
+  "private": true,
+  "description": "Development scripts only: the module itself has no build step and no dependencies.",
+  "type": "module",
+  "scripts": {
+    "dev:link": "node tools/dev-link.mjs",
+    "dev:status": "node tools/dev-link.mjs --status"
+  }
+}

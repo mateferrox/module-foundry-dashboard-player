@@ -1,16 +1,19 @@
 import { resolveActor } from "./actor-resolver.mjs";
-import { ALL_PARTS, TEMPLATE_PATH } from "./constants.mjs";
+import { ALL_PARTS, MODULE_ID, TEMPLATE_PATH } from "./constants.mjs";
 import { prepareActions } from "./data/actions.mjs";
 import { prepareChangelog } from "./data/changelog.mjs";
 import { prepareCombat } from "./data/combat.mjs";
 import { prepareCombos } from "./data/combos.mjs";
 import { prepareHeader } from "./data/header.mjs";
+import { prepareModeSelector, resolveMode } from "./data/mode.mjs";
 import { prepareResources } from "./data/resources.mjs";
 import { prepareSpells } from "./data/spells.mjs";
+import { prepareState } from "./data/state.mjs";
+import { debugLog } from "./debug.mjs";
 import { HANDLERS, onComboFieldChange, onContextMenu } from "./handlers.mjs";
 import { localize } from "./i18n.mjs";
-import { getPanel, registeredPanels } from "./panels.mjs";
-import { getSetting, setSetting, SETTINGS } from "./settings.mjs";
+import { getPanel, panelVisibleIn, slotPanels, tabPanels } from "./panels.mjs";
+import { getSetting, MODES, setSetting, SETTINGS } from "./settings.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -22,10 +25,18 @@ const TAB_ICONS = {
   changelog: "fa-solid fa-scroll"
 };
 
+const EXTERNAL_TEMPLATE = `${TEMPLATE_PATH}/parts/external.hbs`;
+
 export default class PlayerDashboard extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(options={}) {
     const saved = getSetting(SETTINGS.rememberPosition) ? getSetting(SETTINGS.position) : null;
-    if ( saved && Number.isFinite(saved.left) ) {
+    if ( PlayerDashboard.kiosk ) {
+      options = foundry.utils.mergeObject(options, {
+        classes: ["pd-kiosk-app"],
+        window: { minimizable: false, resizable: false }
+      }, { inplace: false });
+    }
+    else if ( saved && Number.isFinite(saved.left) ) {
       options = foundry.utils.mergeObject({ position: saved }, options, { inplace: false });
     }
     super(options);
@@ -38,6 +49,12 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   static get instance() {
     return this.#instance;
   }
+
+  /**
+   * Kiosk mode: the dashboard is the only thing on screen (tablet second screen). Set once at startup.
+   * @type {boolean}
+   */
+  static kiosk = false;
 
   static async open({ tab, actor }={}) {
     this.#instance ??= new this();
@@ -108,6 +125,21 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   /** Local action-economy tracker for the current turn. */
   economy = { action: false, bonus: false, reaction: false };
 
+  /**
+   * Shared state snapshot computed for the latest render (see data/state.mjs).
+   * @type {Readonly<object>|null}
+   */
+  state = null;
+
+  /** Mode resolved during the latest render. */
+  #mode = null;
+
+  /** Pending mode transition, detected while preparing the context and announced after rendering. */
+  #modeChange = null;
+
+  /** Serialized state of the latest render, to detect changes. */
+  #stateKey = null;
+
   #pendingParts = new Set();
 
   #debouncedRender = foundry.utils.debounce(() => {
@@ -136,9 +168,14 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     if ( render ) this.queueRender(this.partIds);
   }
 
-  /** Ids of all parts, including panels registered by other modules. */
+  /** Ids of all parts, including tab panels registered by other modules. */
   get partIds() {
-    return [...ALL_PARTS, ...registeredPanels().map(p => p.id)];
+    return [...ALL_PARTS, ...tabPanels().map(p => p.id)];
+  }
+
+  /** Current dashboard mode ("combat" | "exploration" | "social"). */
+  get mode() {
+    return this.#mode ?? resolveMode(this.actor).mode;
   }
 
   /**
@@ -175,9 +212,9 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   /** @override */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
-    for ( const panel of registeredPanels() ) {
+    for ( const panel of tabPanels() ) {
       parts[panel.id] = {
-        template: panel.template,
+        template: panel.template ?? EXTERNAL_TEMPLATE,
         scrollable: panel.scrollable,
         classes: panel.classes
       };
@@ -189,17 +226,35 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   _getTabsConfig(group) {
     const config = super._getTabsConfig(group);
     if ( group !== "primary" ) return config;
-    const external = registeredPanels().map(p => ({ id: p.id, icon: p.icon, label: p.label }));
+    const mode = resolveMode(this.actor).mode;
+    const external = tabPanels()
+      .filter(p => panelVisibleIn(p, mode))
+      .map(p => ({ id: p.id, icon: p.icon, label: p.label }));
     return { ...config, tabs: [...config.tabs, ...external] };
   }
 
   /** @override */
   async _prepareContext(options) {
+    const actor = this.actor;
+    const { mode } = resolveMode(actor);
+    if ( mode !== this.#mode ) {
+      this.#modeChange = { mode, previous: this.#mode };
+      this.#mode = mode;
+      this.filters.rolls.mode = mode;
+      // A tab panel hidden in the new mode cannot stay active.
+      const active = getPanel(this.tabGroups.primary);
+      if ( active && !active.tab && !panelVisibleIn(active, mode) ) this.tabGroups.primary = "combat";
+    }
     const context = await super._prepareContext(options);
     for ( const tab of Object.values(context.tabs ?? {}) ) tab.label = localize(tab.label);
-    context.actor = this.actor;
+    this.state = prepareState(actor, this.economy);
+    context.actor = actor;
     context.isGM = game.user.isGM;
-    context.isOwner = !!this.actor?.isOwner;
+    context.isOwner = !!actor?.isOwner;
+    context.state = this.state;
+    context.mode = mode;
+    context.modeSelector = prepareModeSelector(actor);
+    context.kiosk = PlayerDashboard.kiosk;
     return context;
   }
 
@@ -224,6 +279,7 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
       case "rolls": context.rolls = prepareResources(actor, this.filters.rolls); break;
       default: {
         const panel = getPanel(partId);
+        context.panelId = partId;
         if ( panel?.prepareContext ) {
           context.panel = (await panel.prepareContext(this, context, options)) ?? context.panel;
         }
@@ -243,10 +299,17 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
 
   /** @override */
   _getFrameButtons(options) {
+    if ( PlayerDashboard.kiosk ) {
+      return [{ action: "exitKiosk", icon: "fa-solid fa-right-from-bracket", label: "PLAYERDASH.Kiosk.Exit" }];
+    }
     return [{
       action: "toggleTablet",
       icon: "fa-solid fa-tablet-screen-button",
       label: "PLAYERDASH.Tablet.Toggle"
+    }, {
+      action: "enterKiosk",
+      icon: "fa-solid fa-tv",
+      label: "PLAYERDASH.Kiosk.Enter"
     }];
   }
 
@@ -256,9 +319,16 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     this.applyTabletMode();
   }
 
-  /** Apply or remove the tablet layout class based on the client setting. */
+  /** Apply or remove the tablet layout class based on the client setting (always on in kiosk mode). */
   applyTabletMode() {
-    this.element?.classList.toggle("pd-tablet", getSetting(SETTINGS.tabletMode));
+    this.element?.classList.toggle("pd-tablet", PlayerDashboard.kiosk || getSetting(SETTINGS.tabletMode));
+  }
+
+  /** @override */
+  async close(options={}) {
+    // In kiosk mode the dashboard is the whole screen: it cannot be closed, only exited (see exitKiosk).
+    if ( PlayerDashboard.kiosk && !options.kioskExit ) return this;
+    return super.close(options);
   }
 
   /**
@@ -279,12 +349,102 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     const titleEl = this.window?.title;
     if ( titleEl && (titleEl.textContent !== title) ) titleEl.textContent = title;
 
-    // Extension point: let registered panels and listening modules react to renders.
-    for ( const panel of registeredPanels() ) {
+    const mode = this.mode;
+    for ( const m of MODES ) this.element.classList.toggle(`pd-mode-${m}`, m === mode);
+    const rendered = new Set(options.parts ?? this.partIds);
+    debugLog("Rendered parts", [...rendered], { mode, state: this.state });
+
+    // Extension point: render panels registered by other modules.
+    await this.#renderExternalPanels(context, options, rendered);
+    Hooks.callAll("dashboard-player.renderPanels", this, this.element, options, {
+      app: this,
+      actor: this.actor,
+      state: this.state,
+      mode,
+      tab: this.tabGroups.primary,
+      parts: [...rendered],
+      html: this.element
+    });
+
+    this.#announceModeChange(rendered);
+    this.#announceStateChange();
+  }
+
+  /**
+   * Fill tab panels that use `render()` and inject slot panels into the host tabs rendered this time.
+   * A failing panel is logged and skipped so it never breaks the dashboard.
+   */
+  async #renderExternalPanels(context, options, rendered) {
+    const mode = this.mode;
+    for ( const panel of tabPanels() ) {
+      if ( !rendered.has(panel.id) ) continue;
       const element = this.element.querySelector(`[data-application-part="${panel.id}"]`);
-      if ( element ) panel.onRender?.(this, element);
+      if ( !element ) continue;
+      await this.#safely(panel, async () => {
+        if ( !panel.template ) await this.#fillPanel(panel, element.querySelector(".pd-ext-content") ?? element, null);
+        await panel.onRender?.(this, element, this.state);
+      });
     }
-    Hooks.callAll("dashboard-player.renderPanels", this, this.element, options);
+
+    for ( const panel of slotPanels() ) {
+      if ( !rendered.has(panel.tab) || !panelVisibleIn(panel, mode) || !this.actor ) continue;
+      const host = this.element.querySelector(`[data-application-part="${panel.tab}"]`);
+      if ( !host ) continue;
+      host.querySelector(`:scope > .pd-ext-panel[data-panel-id="${CSS.escape(panel.id)}"]`)?.remove();
+      const wrapper = document.createElement("section");
+      wrapper.className = ["pd-ext-panel", `pd-ext-${panel.position}`, ...Object.keys(panel.classes ?? {})].join(" ");
+      wrapper.dataset.panelId = panel.id;
+      if ( panel.position === "bottom" ) host.append(wrapper);
+      else host.prepend(wrapper);
+      await this.#safely(panel, async () => {
+        const panelData = panel.prepareContext ? await panel.prepareContext(this, context, options) : undefined;
+        await this.#fillPanel(panel, wrapper, panelData, context);
+        await panel.onRender?.(this, wrapper, this.state);
+      });
+    }
+  }
+
+  /** Render a panel's content into a container, from its `render()` function or its template. */
+  async #fillPanel(panel, container, panelData, context={}) {
+    let content;
+    if ( panel.render ) content = await panel.render(this.actor, this.state, this);
+    else {
+      content = await foundry.applications.handlebars.renderTemplate(panel.template, {
+        ...context, actor: this.actor, state: this.state, mode: this.mode, panel: panelData
+      });
+    }
+    if ( content instanceof Node ) container.replaceChildren(content);
+    else if ( typeof content === "string" ) container.innerHTML = content;
+  }
+
+  async #safely(panel, fn) {
+    try {
+      await fn();
+    } catch(err) {
+      console.error(`${MODULE_ID} | Panel "${panel.id}" failed to render`, err);
+    }
+  }
+
+  /** Fire `dashboard-player.modeChanged` and refresh the parts that depend on the mode. */
+  #announceModeChange(rendered) {
+    const change = this.#modeChange;
+    this.#modeChange = null;
+    if ( !change || (change.previous === null) ) return;
+    debugLog("Mode changed", change);
+    if ( PlayerDashboard.kiosk && (change.mode === "combat") ) this.changeTab("combat", "primary");
+    const missing = this.partIds.filter(p => !rendered.has(p));
+    if ( missing.length ) this.queueRender(missing);
+    Hooks.callAll("dashboard-player.modeChanged", change.mode, change.previous, this);
+  }
+
+  /** Fire `dashboard-player.stateChanged` when the shared state differs from the previous render. */
+  #announceStateChange() {
+    const key = JSON.stringify(this.state);
+    if ( key === this.#stateKey ) return;
+    const previous = this.#stateKey ? JSON.parse(this.#stateKey) : null;
+    this.#stateKey = key;
+    debugLog("State changed", this.state);
+    Hooks.callAll("dashboard-player.stateChanged", this.state, previous, this);
   }
 
   /** @override */
@@ -295,7 +455,7 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   }
 
   #savePosition = foundry.utils.debounce(() => {
-    if ( !getSetting(SETTINGS.rememberPosition) || !this.rendered ) return;
+    if ( PlayerDashboard.kiosk || !getSetting(SETTINGS.rememberPosition) || !this.rendered ) return;
     const { left, top, width, height } = this.position;
     setSetting(SETTINGS.position, { left, top, width, height });
   }, 500);

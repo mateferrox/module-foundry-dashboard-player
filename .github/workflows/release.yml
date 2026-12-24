@@ -39,7 +39,8 @@ jobs:
         run: |
           cd /tmp
           cp -r "$GITHUB_WORKSPACE" dashboard-player
-          rm -rf dashboard-player/.git dashboard-player/.github dashboard-player/AGENTS.md
+          rm -rf dashboard-player/.git dashboard-player/.github dashboard-player/AGENTS.md \
+            dashboard-player/tools dashboard-player/package.json dashboard-player/dev.config*.json
           find dashboard-player -name ".DS_Store" -delete
           zip -qr "$GITHUB_WORKSPACE/dashboard-player.zip" dashboard-player
 

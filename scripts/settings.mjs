@@ -6,11 +6,17 @@ export const SETTINGS = {
   theme: "theme",
   autoOpenOnTurn: "autoOpenOnTurn",
   tabletMode: "tabletMode",
+  kioskMode: "kioskMode",
   rememberPosition: "rememberPosition",
-  position: "position"
+  debug: "debug",
+  position: "position",
+  mode: "mode",
+  forcedMode: "forcedMode"
 };
 
-export function registerSettings({ onLanguageChange, onThemeChange, onTabletChange }) {
+export const MODES = ["combat", "exploration", "social"];
+
+export function registerSettings({ onLanguageChange, onThemeChange, onTabletChange, onModeChange }) {
   game.settings.register(MODULE_ID, SETTINGS.language, {
     name: "PLAYERDASH.Settings.Language.Name",
     hint: "PLAYERDASH.Settings.Language.Hint",
@@ -63,6 +69,16 @@ export function registerSettings({ onLanguageChange, onThemeChange, onTabletChan
     onChange: () => onTabletChange?.()
   });
 
+  game.settings.register(MODULE_ID, SETTINGS.kioskMode, {
+    name: "PLAYERDASH.Settings.Kiosk.Name",
+    hint: "PLAYERDASH.Settings.Kiosk.Hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
+    requiresReload: true
+  });
+
   game.settings.register(MODULE_ID, SETTINGS.rememberPosition, {
     name: "PLAYERDASH.Settings.RememberPosition.Name",
     hint: "PLAYERDASH.Settings.RememberPosition.Hint",
@@ -72,11 +88,38 @@ export function registerSettings({ onLanguageChange, onThemeChange, onTabletChan
     default: true
   });
 
+  game.settings.register(MODULE_ID, SETTINGS.debug, {
+    name: "PLAYERDASH.Settings.Debug.Name",
+    hint: "PLAYERDASH.Settings.Debug.Hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false
+  });
+
   game.settings.register(MODULE_ID, SETTINGS.position, {
     scope: "client",
     config: false,
     type: Object,
     default: {}
+  });
+
+  // Mode chosen by this player when neither the GM nor an active combat dictates it.
+  game.settings.register(MODULE_ID, SETTINGS.mode, {
+    scope: "client",
+    config: false,
+    type: String,
+    default: "exploration",
+    onChange: () => onModeChange?.()
+  });
+
+  // Mode imposed by the GM on every client. World scope: Foundry syncs it to all connected clients.
+  game.settings.register(MODULE_ID, SETTINGS.forcedMode, {
+    scope: "world",
+    config: false,
+    type: String,
+    default: "",
+    onChange: () => onModeChange?.()
   });
 }
 
