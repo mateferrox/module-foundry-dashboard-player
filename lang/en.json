@@ -38,7 +38,14 @@
     },
     "Tablet": {
       "Toggle": "Enter tablet display (opens on a second screen when detected, full screen otherwise)",
-      "Exit": "Exit tablet display"
+      "Exit": "Exit tablet display",
+      "NoSecondScreen": {
+        "InsecureContext": "Could not move the dashboard to a second screen: Chrome/Edge only allow it over a secure connection (https://, or localhost). Showing it here instead — or open a window on the other screen yourself first, then press this button there.",
+        "Unsupported": "This browser cannot place windows on a specific screen (Chrome or Edge only). Showing the dashboard here instead — or open a window on the other screen yourself first, then press this button there.",
+        "PermissionDenied": "The browser did not grant permission to place windows on other screens. Showing the dashboard here instead — or open a window on the other screen yourself first, then press this button there.",
+        "SingleScreen": "Only one screen detected: showing the dashboard here.",
+        "PopupBlocked": "The browser blocked the new window for the second screen. Showing the dashboard here instead — check the popup blocker, or open a window on the other screen yourself first."
+      }
     },
     "Warn": {
       "NotOwner": "You do not own this character.",

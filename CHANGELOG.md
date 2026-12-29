@@ -3,6 +3,10 @@
 All notable changes to this module are documented here — and shown in the
 dashboard "Changelog" tab (source: `scripts/data/changelog.mjs`, keep both in sync).
 
+## [0.3.3] — 2026-12-29
+
+- Added a notification explaining why the tablet display stays on the current window when it can't be placed on a second screen (insecure connection, unsupported browser, single screen, blocked popup, denied permission)
+
 ## [0.3.2] — 2026-12-29
 
 - The tablet display button now opens the dashboard on a second monitor when the browser supports it (Chrome/Edge, Window Management API), instead of taking over the current screen

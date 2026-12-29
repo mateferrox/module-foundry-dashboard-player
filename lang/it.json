@@ -38,7 +38,14 @@
     },
     "Tablet": {
       "Toggle": "Entra in modalità tablet (si apre sul secondo schermo se lo rileva, altrimenti a tutto schermo qui)",
-      "Exit": "Esci dalla visualizzazione tablet"
+      "Exit": "Esci dalla visualizzazione tablet",
+      "NoSecondScreen": {
+        "InsecureContext": "Impossibile spostare il cruscotto su un secondo schermo: Chrome/Edge lo permettono solo con una connessione sicura (https://, o localhost). Lo mostro qui — oppure apri tu una finestra sull'altro schermo e premi questo pulsante da lì.",
+        "Unsupported": "Questo browser non può posizionare le finestre su uno schermo specifico (serve Chrome o Edge). Mostro il cruscotto qui — oppure apri tu una finestra sull'altro schermo e premi questo pulsante da lì.",
+        "PermissionDenied": "Il browser non ha concesso il permesso di posizionare finestre su altri schermi. Mostro il cruscotto qui — oppure apri tu una finestra sull'altro schermo e premi questo pulsante da lì.",
+        "SingleScreen": "Rilevato un solo schermo: mostro il cruscotto qui.",
+        "PopupBlocked": "Il browser ha bloccato la nuova finestra per il secondo schermo. Mostro il cruscotto qui — controlla il blocco popup, oppure apri tu una finestra sull'altro schermo prima di premere questo pulsante."
+      }
     },
     "Warn": {
       "NotOwner": "Non possiedi questo personaggio.",

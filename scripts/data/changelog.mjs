@@ -7,6 +7,13 @@ import { MODULE_ID } from "../constants.mjs";
  */
 export const CHANGELOG = [
   {
+    version: "0.3.3",
+    date: "2026-12-29",
+    changes: [
+      "Added a notification explaining why the tablet display stays on the current window when it can't be placed on a second screen (insecure connection, unsupported browser, single screen, blocked popup, denied permission)"
+    ]
+  },
+  {
     version: "0.3.2",
     date: "2026-12-29",
     changes: [

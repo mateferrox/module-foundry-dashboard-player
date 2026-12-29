@@ -18,29 +18,35 @@ export function detectKiosk() {
 
 /**
  * Look for a screen other than the one this window is on, using the Window Management API (Chrome/Edge only,
- * and only after the user grants the "window-management" permission — must be called from a user gesture).
- * @returns {Promise<ScreenDetailed|null>}
+ * over a secure context — https or localhost — and only after the user grants the "window-management"
+ * permission; must be called from a user gesture).
+ * @returns {Promise<{screen: ScreenDetailed|null, reason: string|null}>} `reason` is a localization key
+ *   explaining why no screen was used, set whenever `screen` is null.
  */
 async function pickOtherScreen() {
-  if ( !("getScreenDetails" in window) ) return null;
+  if ( !("getScreenDetails" in window) ) {
+    return { screen: null, reason: window.isSecureContext ? "Unsupported" : "InsecureContext" };
+  }
+  let details;
   try {
-    const details = await window.getScreenDetails();
-    return details.screens.find(s => s !== details.currentScreen) ?? null;
+    details = await window.getScreenDetails();
   } catch(err) {
     console.warn(`${MODULE_ID} | Could not look up a second screen for the tablet display`, err);
-    return null;
+    return { screen: null, reason: "PermissionDenied" };
   }
+  const screen = details.screens.find(s => s !== details.currentScreen) ?? null;
+  return { screen, reason: screen ? null : "SingleScreen" };
 }
 
 /**
  * Enter the tablet display. Call this from a user gesture (e.g. a button click): if the browser detects a
  * second screen, the dashboard opens full-screen there in its own window, instead of taking over this one — a
  * browser can only position a window it opens itself, never the tab the user is already looking at. Without a
- * second screen, or on a browser that doesn't support it (Firefox, Safari, some Electron builds), this window
- * itself becomes the tablet display instead.
+ * second screen, or when the browser can't place one there (see `pickOtherScreen`), this window itself becomes
+ * the tablet display instead — open a window on the other screen yourself first if that's what you want.
  */
 export async function enterKiosk() {
-  const screen = await pickOtherScreen();
+  let { screen, reason } = await pickOtherScreen();
   if ( screen ) {
     const url = new URL(window.location.href);
     url.searchParams.set(QUERY_PARAM, "kiosk");
@@ -51,7 +57,9 @@ export async function enterKiosk() {
       popup.focus();
       return;
     }
+    reason = "PopupBlocked";
   }
+  if ( reason ) ui.notifications?.info(game.i18n.localize(`PLAYERDASH.Tablet.NoSecondScreen.${reason}`));
   sessionStorage.setItem(SESSION_KEY, "1");
   window.location.reload();
 }
