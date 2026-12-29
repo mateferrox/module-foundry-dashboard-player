@@ -7,6 +7,14 @@ import { MODULE_ID } from "../constants.mjs";
  */
 export const CHANGELOG = [
   {
+    version: "0.3.2",
+    date: "2026-12-29",
+    changes: [
+      "The tablet display button now opens the dashboard on a second monitor when the browser supports it (Chrome/Edge, Window Management API), instead of taking over the current screen",
+      "Exiting the tablet display closes its dedicated window when it was opened that way, instead of just navigating it away"
+    ]
+  },
+  {
     version: "0.3.1",
     date: "2026-12-29",
     changes: [

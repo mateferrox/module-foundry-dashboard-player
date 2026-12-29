@@ -21,7 +21,7 @@
       },
       "Tablet": {
         "Name": "Tablet display (second screen)",
-        "Hint": "Show only the dashboard, full screen, without map or Foundry interface: meant for a tablet (or other dedicated device) logged in as its own Foundry user. Also available from the button in the dashboard header, or by opening Foundry with ?dashboard=kiosk in the address. Requires a reload."
+        "Hint": "Show only the dashboard, full screen, without map or Foundry interface: meant for a tablet (or other dedicated device) logged in as its own Foundry user. The button in the dashboard header is the best way to turn it on: with a second screen and a Chromium browser (Chrome/Edge), it opens the dashboard there automatically. This setting and ?dashboard=kiosk in the address always use the current window instead. Requires a reload."
       },
       "RememberPosition": {
         "Name": "Remember window position",
@@ -37,7 +37,7 @@
       "OpenHint": "Open or close the dashboard of your character."
     },
     "Tablet": {
-      "Toggle": "Enter tablet display (dashboard only, full screen)",
+      "Toggle": "Enter tablet display (opens on a second screen when detected, full screen otherwise)",
       "Exit": "Exit tablet display"
     },
     "Warn": {

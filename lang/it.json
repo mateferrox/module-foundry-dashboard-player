@@ -21,7 +21,7 @@
       },
       "Tablet": {
         "Name": "Visualizzazione tablet (secondo schermo)",
-        "Hint": "Mostra solo il cruscotto, a tutto schermo, senza mappa né interfaccia di Foundry: pensata per un tablet (o un altro dispositivo dedicato) collegato con un proprio utente Foundry. Si attiva anche dal pulsante nell'intestazione del cruscotto, o aprendo Foundry con ?dashboard=kiosk nell'indirizzo. Richiede il ricaricamento."
+        "Hint": "Mostra solo il cruscotto, a tutto schermo, senza mappa né interfaccia di Foundry: pensata per un tablet (o un altro dispositivo dedicato) collegato con un proprio utente Foundry. Il modo migliore per attivarla è il pulsante nell'intestazione del cruscotto: con un secondo schermo collegato e un browser Chromium (Chrome/Edge) apre il cruscotto automaticamente lì. Questa impostazione e ?dashboard=kiosk nell'indirizzo usano invece sempre la finestra corrente. Richiede il ricaricamento."
       },
       "RememberPosition": {
         "Name": "Ricorda posizione finestra",
@@ -37,7 +37,7 @@
       "OpenHint": "Apre o chiude il cruscotto del tuo personaggio."
     },
     "Tablet": {
-      "Toggle": "Entra nella visualizzazione tablet (solo cruscotto, a tutto schermo)",
+      "Toggle": "Entra in modalità tablet (si apre sul secondo schermo se lo rileva, altrimenti a tutto schermo qui)",
       "Exit": "Esci dalla visualizzazione tablet"
     },
     "Warn": {
