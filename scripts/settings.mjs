@@ -6,7 +6,6 @@ export const SETTINGS = {
   theme: "theme",
   autoOpenOnTurn: "autoOpenOnTurn",
   tabletMode: "tabletMode",
-  kioskMode: "kioskMode",
   rememberPosition: "rememberPosition",
   debug: "debug",
   position: "position",
@@ -16,7 +15,7 @@ export const SETTINGS = {
 
 export const MODES = ["combat", "exploration", "social"];
 
-export function registerSettings({ onLanguageChange, onThemeChange, onTabletChange, onModeChange }) {
+export function registerSettings({ onLanguageChange, onThemeChange, onModeChange }) {
   game.settings.register(MODULE_ID, SETTINGS.language, {
     name: "PLAYERDASH.Settings.Language.Name",
     hint: "PLAYERDASH.Settings.Language.Hint",
@@ -59,19 +58,11 @@ export function registerSettings({ onLanguageChange, onThemeChange, onTabletChan
     default: false
   });
 
+  // Dedicated tablet display: the dashboard fills the whole screen, map and Foundry interface hidden.
+  // A tablet (or another dedicated device/browser tab) is needed to view it, since nothing else shows on screen.
   game.settings.register(MODULE_ID, SETTINGS.tabletMode, {
     name: "PLAYERDASH.Settings.Tablet.Name",
     hint: "PLAYERDASH.Settings.Tablet.Hint",
-    scope: "client",
-    config: true,
-    type: Boolean,
-    default: false,
-    onChange: () => onTabletChange?.()
-  });
-
-  game.settings.register(MODULE_ID, SETTINGS.kioskMode, {
-    name: "PLAYERDASH.Settings.Kiosk.Name",
-    hint: "PLAYERDASH.Settings.Kiosk.Hint",
     scope: "client",
     config: true,
     type: Boolean,

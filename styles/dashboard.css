@@ -1162,29 +1162,6 @@
 }
 
 /* --------------------------------------------------------------------------
-   Tablet mode: near-fullscreen overlay without the map
-   -------------------------------------------------------------------------- */
-
-.player-dashboard.pd-tablet {
-  position: fixed;
-  inset: 1rem !important;
-  width: auto !important;
-  height: auto !important;
-  max-width: none;
-  max-height: none;
-  z-index: var(--z-index-app, 100);
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
-}
-
-.player-dashboard.pd-tablet .window-content {
-  font-size: 1.05rem;
-}
-
-.player-dashboard.pd-tablet .pd-abilities {
-  grid-template-columns: repeat(6, 1fr);
-}
-
-/* --------------------------------------------------------------------------
    Changelog
    -------------------------------------------------------------------------- */
 
@@ -1280,7 +1257,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Kiosk mode: the dashboard is the whole screen (tablet second screen)
+   Tablet display: the dashboard is the whole screen (dedicated tablet / second screen)
    -------------------------------------------------------------------------- */
 
 body.pd-kiosk #ui-left,
@@ -1293,10 +1270,24 @@ body.pd-kiosk #pause {
   display: none !important;
 }
 
-.player-dashboard.pd-kiosk-app.pd-tablet {
+.player-dashboard.pd-kiosk-app {
+  position: fixed;
   inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none;
+  max-height: none;
+  z-index: var(--z-index-app, 100);
   border-radius: 0;
   box-shadow: none;
+}
+
+.player-dashboard.pd-kiosk-app .window-content {
+  font-size: 1.05rem;
+}
+
+.player-dashboard.pd-kiosk-app .pd-abilities {
+  grid-template-columns: repeat(6, 1fr);
 }
 
 .player-dashboard.pd-kiosk-app .window-header [data-action="close"] {

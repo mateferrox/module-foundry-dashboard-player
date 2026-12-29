@@ -294,34 +294,18 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     this.element.addEventListener("contextmenu", onContextMenu.bind(this));
     this.element.addEventListener("change", onComboFieldChange.bind(this));
     this.applyTheme();
-    this.applyTabletMode();
   }
 
   /** @override */
   _getFrameButtons(options) {
     if ( PlayerDashboard.kiosk ) {
-      return [{ action: "exitKiosk", icon: "fa-solid fa-right-from-bracket", label: "PLAYERDASH.Kiosk.Exit" }];
+      return [{ action: "exitKiosk", icon: "fa-solid fa-right-from-bracket", label: "PLAYERDASH.Tablet.Exit" }];
     }
     return [{
-      action: "toggleTablet",
+      action: "enterKiosk",
       icon: "fa-solid fa-tablet-screen-button",
       label: "PLAYERDASH.Tablet.Toggle"
-    }, {
-      action: "enterKiosk",
-      icon: "fa-solid fa-tv",
-      label: "PLAYERDASH.Kiosk.Enter"
     }];
-  }
-
-  /** Toggle the near-fullscreen tablet layout. */
-  async toggleTabletMode() {
-    await setSetting(SETTINGS.tabletMode, !getSetting(SETTINGS.tabletMode));
-    this.applyTabletMode();
-  }
-
-  /** Apply or remove the tablet layout class based on the client setting (always on in kiosk mode). */
-  applyTabletMode() {
-    this.element?.classList.toggle("pd-tablet", PlayerDashboard.kiosk || getSetting(SETTINGS.tabletMode));
   }
 
   /** @override */

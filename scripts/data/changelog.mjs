@@ -7,6 +7,14 @@ import { MODULE_ID } from "../constants.mjs";
  */
 export const CHANGELOG = [
   {
+    version: "0.3.1",
+    date: "2026-12-29",
+    changes: [
+      "Merged tablet mode and kiosk mode into a single \"Tablet display\" client setting: one button, one setting, same full-screen behavior (a dedicated tablet or device is needed to view it)",
+      "Removed Leonida Comberlato from the module authors"
+    ]
+  },
+  {
     version: "0.3.0",
     date: "2026-12-24",
     changes: [

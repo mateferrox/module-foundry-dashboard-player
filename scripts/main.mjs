@@ -21,7 +21,6 @@ Hooks.once("init", () => {
       ui.controls?.render();
     },
     onThemeChange: () => PlayerDashboard.instance?.applyTheme(),
-    onTabletChange: () => PlayerDashboard.instance?.applyTabletMode(),
     onModeChange: () => PlayerDashboard.instance?.queueRender(["header"])
   });
   registerHelpers();

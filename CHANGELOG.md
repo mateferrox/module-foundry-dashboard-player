@@ -3,6 +3,11 @@
 All notable changes to this module are documented here — and shown in the
 dashboard "Changelog" tab (source: `scripts/data/changelog.mjs`, keep both in sync).
 
+## [0.3.1] — 2026-12-29
+
+- Merged tablet mode and kiosk mode into a single "Tablet display" client setting: one button, one setting, same full-screen behavior (a dedicated tablet or device is needed to view it)
+- Removed Leonida Comberlato from the module authors
+
 ## [0.3.0] — 2026-12-24
 
 - Added dashboard modes (combat/exploration/social) in the header: combat switches on automatically in an active combat

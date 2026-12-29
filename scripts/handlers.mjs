@@ -198,10 +198,6 @@ function setRollMode(event, target) {
   this.render({ parts: ["rolls"] });
 }
 
-function toggleTablet() {
-  this.toggleTabletMode();
-}
-
 async function setMode(event, target) {
   const mode = target.dataset.mode;
   const { source } = resolveMode(this.actor);
@@ -362,7 +358,7 @@ export const HANDLERS = {
   rollInitiative, endTurn, panToActor, focusCombatant, deathSave, toggleEconomy,
   spellSlot, endConcentration,
   rollAbility, rollSave, rollSkill, rollTool, adjustUses, rollHitDie, shortRest, longRest,
-  toggleCondition, removeCondition, toggleInspiration, toggleFilter, setRollMode, toggleTablet, openSheet,
+  toggleCondition, removeCondition, toggleInspiration, toggleFilter, setRollMode, openSheet,
   setMode, toggleForceMode, exitKiosk, enterKiosk,
   comboAdd, comboDelete, comboToggleEdit, comboAddStep, comboDeleteStep, comboMoveStep, comboStepUse
 };

@@ -52,16 +52,15 @@ Tutte le azioni passano per l'API di dnd5e (`activity.use()`, `actor.rollSkill()
 - **Lingua del cruscotto**: Automatica / Italiano / English. Cambia la lingua dell'interfaccia del cruscotto senza ricaricare. I termini del sistema D&D 5e (abilità, condizioni, livelli degli incantesimi) seguono sempre la lingua di Foundry, e così anche i nomi delle impostazioni e della scorciatoia.
 - **Tema del cruscotto**: Automatico / Scuro / Chiaro. Cambia lo schema colori della finestra del cruscotto senza toccare il tema globale di Foundry.
 - **Apri al mio turno**: apre il cruscotto sulla scheda Combattimento quando inizia il tuo turno.
-- **Modalità tablet**: espande il cruscotto quasi a tutto schermo, senza la mappa. Si attiva dalle impostazioni o dal pulsante (icona tablet) nell'intestazione della finestra.
-- **Modalità kiosk (secondo schermo)**: vedi sotto. Richiede il ricaricamento.
+- **Visualizzazione tablet (secondo schermo)**: vedi sotto. Richiede il ricaricamento.
 - **Ricorda posizione finestra**.
 - **Modalità debug**: log dettagliati nella console del browser (render, stato, modalità, pannelli). Per sviluppatori.
 
-## Modalità kiosk (tablet)
+## Visualizzazione tablet (secondo schermo)
 
-Pensata per il gioco ibrido: Foundry proiettato al tavolo e un tablet per giocatore che mostra **solo il cruscotto**, a tutto schermo, sincronizzato in tempo reale (la sincronizzazione la fa Foundry).
+Pensata per il gioco ibrido: Foundry proiettato al tavolo e un tablet per giocatore che mostra **solo il cruscotto**, a tutto schermo, sincronizzato in tempo reale (la sincronizzazione la fa Foundry). Una volta attiva su un client, su quello schermo non si vede altro che il cruscotto: serve un dispositivo dedicato (un tablet, o comunque un'altra scheda/finestra del browser) per vederlo.
 
-- Si attiva in tre modi: dal pulsante (icona schermo) nell'intestazione del cruscotto, dall'impostazione *Modalità kiosk* per quel client, oppure aprendo Foundry con `?dashboard=kiosk` nell'indirizzo (es. `https://il-tuo-server/game?dashboard=kiosk`) dopo aver fatto login.
+- Si attiva in tre modi: dal pulsante (icona tablet) nell'intestazione del cruscotto, dall'impostazione *Visualizzazione tablet* per quel client, oppure aprendo Foundry con `?dashboard=kiosk` nell'indirizzo (es. `https://il-tuo-server/game?dashboard=kiosk`) dopo aver fatto login.
 - Mappa e interfaccia di Foundry vengono nascoste; restano le notifiche e le finestre di configurazione dei tiri. Il canvas resta caricato, quindi movimento e token funzionano normalmente.
 - Il cruscotto non si può chiudere; per uscire usa il pulsante nell'intestazione (oppure `?dashboard=off`).
 - Foundry ammette una sola sessione per utente: per usare tablet e PC insieme serve un secondo utente Foundry per giocatore, con lo stesso personaggio assegnato (o i permessi di proprietario).
@@ -175,7 +174,7 @@ Lo stato è un oggetto JSON congelato (sola lettura).
 - `api.render(parts?)` → forza il re-render di alcune parti (o di tutte).
 - `api.getState(actor?)` → stato corrente (funziona anche a cruscotto chiuso).
 - `api.getMode(actor?)` / `api.setMode(mode, { force })` → legge o cambia la modalità; `force: true` (solo GM) la impone a tutti, `setMode("", { force: true })` la sblocca.
-- `api.kiosk`, `api.enterKiosk()`, `api.exitKiosk()`, `api.debug`.
+- `api.kiosk` (bool: visualizzazione tablet attiva su questo client), `api.enterKiosk()`, `api.exitKiosk()`, `api.debug`.
 - Hook `dashboard-player.renderPanels` → `(app, element, options, { app, actor, state, mode, tab, parts, html })`, chiamato dopo ogni render.
 - Hook `dashboard-player.stateChanged` → `(state, previousState, app)`, quando lo stato cambia fra un render e l'altro.
 - Hook `dashboard-player.modeChanged` → `(mode, previousMode, app)`.
@@ -194,7 +193,7 @@ scripts/
   dashboard-app.mjs   ApplicationV2 + re-render mirato
   handlers.mjs        azioni al clic → API dnd5e
   panels.mjs          registro dei pannelli esterni (API per altri moduli)
-  kiosk.mjs           modalità kiosk (secondo schermo)
+  kiosk.mjs           visualizzazione tablet (secondo schermo)
   debug.mjs           log della modalità debug
   data/               preparazione dati per ogni sezione (incluse combo, modalità e stato condiviso)
 templates/parts/      template Handlebars

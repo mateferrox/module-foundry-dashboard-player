@@ -20,16 +20,12 @@
         "Hint": "Apre automaticamente il cruscotto sulla scheda Combattimento quando inizia il turno del tuo personaggio."
       },
       "Tablet": {
-        "Name": "Modalità tablet",
-        "Hint": "Espandi il cruscotto a tutto schermo, senza la mappa. Puoi attivarla anche dal pulsante nell'intestazione del cruscotto."
+        "Name": "Visualizzazione tablet (secondo schermo)",
+        "Hint": "Mostra solo il cruscotto, a tutto schermo, senza mappa né interfaccia di Foundry: pensata per un tablet (o un altro dispositivo dedicato) collegato con un proprio utente Foundry. Si attiva anche dal pulsante nell'intestazione del cruscotto, o aprendo Foundry con ?dashboard=kiosk nell'indirizzo. Richiede il ricaricamento."
       },
       "RememberPosition": {
         "Name": "Ricorda posizione finestra",
         "Hint": "Riapre il cruscotto dove l'avevi lasciato, con le stesse dimensioni."
-      },
-      "Kiosk": {
-        "Name": "Modalità kiosk (secondo schermo)",
-        "Hint": "Mostra solo il cruscotto, a tutto schermo, senza mappa né interfaccia di Foundry: pensata per un tablet collegato con un proprio utente Foundry. Si attiva anche aprendo Foundry con ?dashboard=kiosk nell'indirizzo. Richiede il ricaricamento."
       },
       "Debug": {
         "Name": "Modalità debug",
@@ -41,11 +37,8 @@
       "OpenHint": "Apre o chiude il cruscotto del tuo personaggio."
     },
     "Tablet": {
-      "Toggle": "Attiva/disattiva modalità tablet"
-    },
-    "Kiosk": {
-      "Enter": "Entra in modalità kiosk (solo cruscotto, a tutto schermo)",
-      "Exit": "Esci dalla modalità kiosk"
+      "Toggle": "Entra nella visualizzazione tablet (solo cruscotto, a tutto schermo)",
+      "Exit": "Esci dalla visualizzazione tablet"
     },
     "Warn": {
       "NotOwner": "Non possiedi questo personaggio.",

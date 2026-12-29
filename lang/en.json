@@ -20,16 +20,12 @@
         "Hint": "Automatically open the dashboard on the Combat tab when your character's turn begins."
       },
       "Tablet": {
-        "Name": "Tablet mode",
-        "Hint": "Expand the dashboard to fill the screen, without the map. You can also toggle it from the button in the dashboard header."
+        "Name": "Tablet display (second screen)",
+        "Hint": "Show only the dashboard, full screen, without map or Foundry interface: meant for a tablet (or other dedicated device) logged in as its own Foundry user. Also available from the button in the dashboard header, or by opening Foundry with ?dashboard=kiosk in the address. Requires a reload."
       },
       "RememberPosition": {
         "Name": "Remember window position",
         "Hint": "Reopen the dashboard where you left it, with the same size."
-      },
-      "Kiosk": {
-        "Name": "Kiosk mode (second screen)",
-        "Hint": "Show only the dashboard, full screen, without map or Foundry interface: meant for a tablet logged in as its own Foundry user. Also available by opening Foundry with ?dashboard=kiosk in the address. Requires a reload."
       },
       "Debug": {
         "Name": "Debug mode",
@@ -41,11 +37,8 @@
       "OpenHint": "Open or close the dashboard of your character."
     },
     "Tablet": {
-      "Toggle": "Toggle tablet mode"
-    },
-    "Kiosk": {
-      "Enter": "Enter kiosk mode (dashboard only, full screen)",
-      "Exit": "Exit kiosk mode"
+      "Toggle": "Enter tablet display (dashboard only, full screen)",
+      "Exit": "Exit tablet display"
     },
     "Warn": {
       "NotOwner": "You do not own this character.",
