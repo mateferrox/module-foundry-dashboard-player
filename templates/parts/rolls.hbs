@@ -76,6 +76,29 @@
   </section>
   {{/if}}
 
+  {{#if rolls.classResources.length}}
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.ClassResources"}}</h3>
+    <ul class="pd-list">
+      {{#each rolls.classResources}}
+      <li class="pd-entry pd-resource">
+        <span class="pd-entry-text">
+          <span class="pd-entry-name">{{label}}</span>
+          {{#if recovery.length}}<span class="pd-entry-meta">{{#each recovery}}<span class="pd-tag">{{pdLocalize this}}</span>{{/each}}</span>{{/if}}
+        </span>
+        <span class="pd-stepper">
+          <button type="button" class="pd-icon-button" data-action="adjustResource" data-resource="{{key}}" data-delta="-1"
+                  aria-label="{{pdLocalize "PLAYERDASH.Rolls.Spend"}}" {{#unless value}}disabled{{/unless}}><i class="fa-solid fa-minus" inert></i></button>
+          <span class="pd-uses {{#unless value}}is-empty{{/unless}}">{{value}}/{{max}}</span>
+          <button type="button" class="pd-icon-button" data-action="adjustResource" data-resource="{{key}}" data-delta="1"
+                  aria-label="{{pdLocalize "PLAYERDASH.Rolls.Recover"}}" {{#if (eq value max)}}disabled{{/if}}><i class="fa-solid fa-plus" inert></i></button>
+        </span>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/if}}
+
   {{#if rolls.resources.length}}
   <section class="pd-group">
     <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Rolls.Resources"}}</h3>
@@ -94,6 +117,12 @@
           <button type="button" class="pd-icon-button" data-action="adjustUses" data-delta="1"
                   aria-label="{{pdLocalize "PLAYERDASH.Rolls.Recover"}}"><i class="fa-solid fa-plus" inert></i></button>
         </span>
+        <button type="button" class="pd-icon-button pd-desc-toggle {{#if expanded}}is-active{{/if}}" data-action="toggleDescription"
+                aria-expanded="{{expanded}}" data-tooltip="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"
+                aria-label="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"><i class="fa-solid fa-chevron-down" inert></i></button>
+        {{#if expanded}}
+        <div class="pd-description">{{{description}}}</div>
+        {{/if}}
       </li>
       {{/each}}
     </ul>
@@ -112,6 +141,12 @@
           {{#if uses}}<span class="pd-uses {{#if uses.empty}}is-empty{{/if}}">{{uses.value}}/{{uses.max}}</span>{{/if}}
           <span class="pd-uses {{#unless quantity}}is-empty{{/unless}}">×{{quantity}}</span>
         </button>
+        <button type="button" class="pd-icon-button pd-desc-toggle {{#if expanded}}is-active{{/if}}" data-action="toggleDescription"
+                aria-expanded="{{expanded}}" data-tooltip="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"
+                aria-label="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"><i class="fa-solid fa-chevron-down" inert></i></button>
+        {{#if expanded}}
+        <div class="pd-description">{{{description}}}</div>
+        {{/if}}
       </li>
       {{/each}}
     </ul>

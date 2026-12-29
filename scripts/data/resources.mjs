@@ -1,3 +1,4 @@
+import { enrichDescription } from "./description.mjs";
 import { getStatusEffect, signed, usesData } from "./utils.mjs";
 
 function prepareAbilities(actor) {
@@ -77,28 +78,59 @@ function prepareTools(actor) {
   })).sort((a, b) => a.label.localeCompare(b.label));
 }
 
-function prepareItemResources(actor) {
-  return actor.items.contents
+async function prepareItemResources(actor, expanded) {
+  const items = actor.items.contents
     .filter(i => (i.type !== "spell") && (i.type !== "consumable") && usesData(i.system.uses))
-    .map(i => ({
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const entries = [];
+  for ( const i of items ) {
+    const isExpanded = expanded.has(i.id);
+    entries.push({
       itemId: i.id,
       name: i.name,
       img: i.img,
       uses: usesData(i.system.uses),
-      recovery: i.labels?.recovery ?? null
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+      recovery: i.labels?.recovery ?? null,
+      expanded: isExpanded,
+      description: isExpanded ? await enrichDescription(i) : null
+    });
+  }
+  return entries;
 }
 
-function prepareConsumables(actor) {
-  return (actor.itemTypes.consumable ?? []).map(i => ({
-    itemId: i.id,
-    name: i.name,
-    img: i.img,
-    quantity: i.system.quantity ?? 0,
-    uses: usesData(i.system.uses),
-    usable: !!i.system.activities?.size && ((i.system.quantity ?? 0) > 0)
-  })).sort((a, b) => a.name.localeCompare(b.name));
+async function prepareConsumables(actor, expanded) {
+  const entries = [];
+  for ( const i of (actor.itemTypes.consumable ?? []).sort((a, b) => a.name.localeCompare(b.name)) ) {
+    const isExpanded = expanded.has(i.id);
+    entries.push({
+      itemId: i.id,
+      name: i.name,
+      img: i.img,
+      quantity: i.system.quantity ?? 0,
+      uses: usesData(i.system.uses),
+      usable: !!i.system.activities?.size && ((i.system.quantity ?? 0) > 0),
+      expanded: isExpanded,
+      description: isExpanded ? await enrichDescription(i) : null
+    });
+  }
+  return entries;
+}
+
+/**
+ * Generic class resource pools (Ki, Sorcery Points, Channel Divinity, Superiority Dice…) a player has configured
+ * in the "Resources" box of their character sheet. Only the ones with a label set are shown.
+ * @param {Actor} actor
+ */
+function prepareClassResources(actor) {
+  return Object.entries(actor.system.resources ?? {})
+    .filter(([, r]) => r.label && r.max)
+    .map(([key, r]) => ({
+      key,
+      label: r.label,
+      value: r.value ?? 0,
+      max: r.max,
+      recovery: [r.sr && "PLAYERDASH.Rolls.ShortRest", r.lr && "PLAYERDASH.Rolls.LongRest"].filter(Boolean)
+    }));
 }
 
 function prepareHitDice(actor) {
@@ -129,7 +161,7 @@ function prepareConditions(actor) {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function prepareResources(actor, filters={}) {
+export async function prepareResources(actor, filters={}, expanded=new Set()) {
   const isCharacter = actor.type === "character";
   const skills = prepareSkills(actor);
   return {
@@ -137,8 +169,9 @@ export function prepareResources(actor, filters={}) {
     skills,
     skillFocus: prepareSkillFocus(skills, filters.mode ?? "all"),
     tools: prepareTools(actor),
-    resources: prepareItemResources(actor),
-    consumables: prepareConsumables(actor),
+    classResources: prepareClassResources(actor),
+    resources: await prepareItemResources(actor, expanded),
+    consumables: await prepareConsumables(actor, expanded),
     hitDice: prepareHitDice(actor),
     conditions: prepareConditions(actor),
     canRest: isCharacter || (actor.type === "npc")

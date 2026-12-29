@@ -7,6 +7,16 @@ import { MODULE_ID } from "../constants.mjs";
  */
 export const CHANGELOG = [
   {
+    version: "0.4.0",
+    date: "2026-12-29",
+    changes: [
+      "Added inline descriptions: a toggle on every action, spell, inventory item, feature and resource shows its full text right in the dashboard, no need to post it to chat",
+      "Added an Inventory tab: weapons, equipment, tools, consumables, loot and containers, with quantity, weight, equip toggle, rarity and attunement",
+      "Added a Features & Traits list in the Inventory tab, covering class/race/background features that have no clickable activity (Metamagic options, Channel Divinity options, Fighting Style, racial traits…)",
+      "Added a Class Resources section in the Rolls tab: the generic Primary/Secondary/Tertiary resource pools from the character sheet (Ki points, Sorcery Points, Channel Divinity uses, Superiority Dice…), adjustable with +/-"
+    ]
+  },
+  {
     version: "0.3.3",
     date: "2026-12-29",
     changes: [

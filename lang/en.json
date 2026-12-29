@@ -57,7 +57,8 @@
       "actions": "Actions",
       "spells": "Spells",
       "rolls": "Rolls",
-      "changelog": "Changelog"
+      "changelog": "Changelog",
+      "inventory": "Inventory"
     },
     "Changelog": {
       "Current": "Installed version:"
@@ -157,7 +158,8 @@
     },
     "Actions": {
       "Post": "Show in chat",
-      "None": "No usable items or features."
+      "None": "No usable items or features.",
+      "ToggleDescription": "Show/hide description"
     },
     "Common": {
       "Title": "Common Actions",
@@ -218,7 +220,17 @@
       "HitDice": "Hit Dice",
       "ShortRest": "Short Rest",
       "LongRest": "Long Rest",
-      "Conditions": "Conditions"
+      "Conditions": "Conditions",
+      "ClassResources": "Class Resources"
+    },
+    "Inventory": {
+      "Weight": "Carried weight",
+      "WeightHint": "Total weight carried, against your carrying capacity.",
+      "WeightAbbr": "lb",
+      "Unidentified": "unidentified",
+      "ToggleEquipped": "Equip/unequip",
+      "None": "No items.",
+      "Features": "Features & Traits"
     }
   }
 }

@@ -5,6 +5,7 @@ import { prepareChangelog } from "./data/changelog.mjs";
 import { prepareCombat } from "./data/combat.mjs";
 import { prepareCombos } from "./data/combos.mjs";
 import { prepareHeader } from "./data/header.mjs";
+import { prepareInventory } from "./data/inventory.mjs";
 import { prepareModeSelector, resolveMode } from "./data/mode.mjs";
 import { prepareResources } from "./data/resources.mjs";
 import { prepareSpells } from "./data/spells.mjs";
@@ -21,6 +22,7 @@ const TAB_ICONS = {
   combat: "fa-solid fa-swords",
   actions: "fa-solid fa-hand-fist",
   spells: "fa-solid fa-wand-sparkles",
+  inventory: "fa-solid fa-sack",
   rolls: "fa-solid fa-dice-d20",
   changelog: "fa-solid fa-scroll"
 };
@@ -96,6 +98,7 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     combat: { template: `${TEMPLATE_PATH}/parts/combat.hbs`, scrollable: [""] },
     actions: { template: `${TEMPLATE_PATH}/parts/actions.hbs`, scrollable: [""] },
     spells: { template: `${TEMPLATE_PATH}/parts/spells.hbs`, scrollable: [""] },
+    inventory: { template: `${TEMPLATE_PATH}/parts/inventory.hbs`, scrollable: [""] },
     rolls: { template: `${TEMPLATE_PATH}/parts/rolls.hbs`, scrollable: [""] },
     changelog: { template: `${TEMPLATE_PATH}/parts/changelog.hbs`, scrollable: [""] }
   };
@@ -116,8 +119,12 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
   filters = {
     actions: { equipped: true, available: false },
     spells: { unprepared: false },
+    inventory: { equipped: false },
     rolls: { mode: "all" }
   };
+
+  /** Ids of items whose description is expanded inline, instead of requiring a click to post it to chat. */
+  expandedDescriptions = new Set();
 
   /** Ids of combos currently in edit mode. */
   editingCombos = new Set();
@@ -274,9 +281,18 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
         context.combat = prepareCombat(actor, this.economy);
         context.combos = prepareCombos(actor, this.editingCombos);
         break;
-      case "actions": context.actions = prepareActions(actor, this.filters.actions); break;
-      case "spells": context.spells = prepareSpells(actor, this.filters.spells); break;
-      case "rolls": context.rolls = prepareResources(actor, this.filters.rolls); break;
+      case "actions":
+        context.actions = await prepareActions(actor, this.filters.actions, this.expandedDescriptions);
+        break;
+      case "spells":
+        context.spells = await prepareSpells(actor, this.filters.spells, this.expandedDescriptions);
+        break;
+      case "inventory":
+        context.inventory = await prepareInventory(actor, this.filters.inventory, this.expandedDescriptions);
+        break;
+      case "rolls":
+        context.rolls = await prepareResources(actor, this.filters.rolls, this.expandedDescriptions);
+        break;
       default: {
         const panel = getPanel(partId);
         context.panelId = partId;
@@ -474,7 +490,7 @@ export default class PlayerDashboard extends HandlebarsApplicationMixin(Applicat
     for ( const hook of ["createItem", "updateItem", "deleteItem"] ) {
       Hooks.on(hook, item => {
         const a = app();
-        if ( a?.isShown(item.parent) ) a.queueRender(["header", "actions", "spells", "rolls"]);
+        if ( a?.isShown(item.parent) ) a.queueRender(["header", "actions", "spells", "inventory", "rolls"]);
       });
     }
 

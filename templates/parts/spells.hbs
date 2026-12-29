@@ -61,8 +61,14 @@
           </span>
           {{#if uses}}<span class="pd-uses {{#if uses.empty}}is-empty{{/if}}">{{uses.value}}/{{uses.max}}</span>{{/if}}
         </button>
+        <button type="button" class="pd-icon-button pd-desc-toggle {{#if expanded}}is-active{{/if}}" data-action="toggleDescription"
+                aria-expanded="{{expanded}}" data-tooltip="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"
+                aria-label="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"><i class="fa-solid fa-chevron-down" inert></i></button>
         <button type="button" class="pd-icon-button" data-action="postItem" data-tooltip="{{pdLocalize "PLAYERDASH.Actions.Post"}}"
                 aria-label="{{pdLocalize "PLAYERDASH.Actions.Post"}}"><i class="fa-solid fa-comment" inert></i></button>
+        {{#if expanded}}
+        <div class="pd-description">{{{description}}}</div>
+        {{/if}}
       </li>
       {{/each}}
     </ul>

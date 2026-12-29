@@ -1,3 +1,4 @@
+import { enrichDescription } from "./description.mjs";
 import { pips, signed, usesData } from "./utils.mjs";
 
 function slotLabel(key, slot) {
@@ -18,8 +19,9 @@ function isAvailable(spell) {
  * Prepare spell slots and castable spells grouped by level.
  * @param {Actor} actor
  * @param {{unprepared: boolean}} filters
+ * @param {Set<string>} [expanded]  Ids of spells whose description is shown inline instead of posted to chat.
  */
-export function prepareSpells(actor, filters) {
+export async function prepareSpells(actor, filters, expanded=new Set()) {
   const spellsData = actor.system.spells ?? {};
   const slots = Object.entries(spellsData)
     .filter(([, slot]) => (slot?.max ?? 0) > 0)
@@ -39,6 +41,7 @@ export function prepareSpells(actor, filters) {
     if ( !levels.has(level) ) levels.set(level, []);
     const props = spell.system.properties ?? new Set();
     const method = spell.system.method;
+    const isExpanded = expanded.has(spell.id);
     levels.get(level).push({
       itemId: spell.id,
       name: spell.name,
@@ -52,7 +55,9 @@ export function prepareSpells(actor, filters) {
         ? game.i18n.localize(CONFIG.DND5E.spellcasting?.[method]?.label ?? method) : null,
       uses: usesData(spell.system.uses),
       damage: (spell.labels?.damages ?? []).map(d => d.label ?? d.formula).filter(Boolean).join(", ") || null,
-      save: spell.system.activities?.find(a => a.labels?.save)?.labels.save ?? null
+      save: spell.system.activities?.find(a => a.labels?.save)?.labels.save ?? null,
+      expanded: isExpanded,
+      description: isExpanded ? await enrichDescription(spell) : null
     });
   }
 

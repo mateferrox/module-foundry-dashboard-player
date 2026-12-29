@@ -57,7 +57,8 @@
       "actions": "Azioni",
       "spells": "Incantesimi",
       "rolls": "Tiri",
-      "changelog": "Novità"
+      "changelog": "Novità",
+      "inventory": "Inventario"
     },
     "Changelog": {
       "Current": "Versione installata:"
@@ -157,7 +158,8 @@
     },
     "Actions": {
       "Post": "Mostra in chat",
-      "None": "Nessun oggetto o privilegio utilizzabile."
+      "None": "Nessun oggetto o privilegio utilizzabile.",
+      "ToggleDescription": "Mostra/nascondi descrizione"
     },
     "Common": {
       "Title": "Azioni Comuni",
@@ -218,7 +220,17 @@
       "HitDice": "Dadi Vita",
       "ShortRest": "Riposo Breve",
       "LongRest": "Riposo Lungo",
-      "Conditions": "Condizioni"
+      "Conditions": "Condizioni",
+      "ClassResources": "Risorse di classe"
+    },
+    "Inventory": {
+      "Weight": "Peso trasportato",
+      "WeightHint": "Peso totale trasportato, rispetto alla tua capacità di carico.",
+      "WeightAbbr": "lb",
+      "Unidentified": "non identificato",
+      "ToggleEquipped": "Equipaggia/disequipaggia",
+      "None": "Nessun oggetto.",
+      "Features": "Tratti e Caratteristiche"
     }
   }
 }

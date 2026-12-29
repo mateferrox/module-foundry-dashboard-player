@@ -23,8 +23,10 @@ Ogni giocatore vede **solo il proprio personaggio**: se interpreti Perton vedi s
   - filtri "Solo equipaggiati" e "Utilizzabili ora";
   - azioni comuni: Scatto, Disimpegno, Schivata, Aiuto, Nascondersi, Cercare, Preparare.
 - **Incantesimi**: CD e bonus d'attacco, slot cliccabili (spendi/recupera), incantesimi per livello con badge Concentrazione e Rituale, componenti e danni.
-- **Tiri**: prove e tiri salvezza di caratteristica, abilità (con passiva), strumenti, risorse a usi limitati (+/−), consumabili, Dadi Vita, riposo breve e lungo, griglia delle condizioni.
+- **Inventario**: armi, equipaggiamento, strumenti, consumabili, oggetti vari e contenitori, con quantità, peso (e barra del carico totale), monete, rarità, sintonizzazione e clic per equipaggiare/disequipaggiare; sotto, **Tratti e Caratteristiche** — privilegi di classe, razza e background senza un'attività cliccabile (opzioni di Metamagia, opzioni di Channel Divinity, Stile di Combattimento, tratti razziali…), prima invisibili nel cruscotto.
+- **Tiri**: prove e tiri salvezza di caratteristica, abilità (con passiva), strumenti, **risorse di classe** (Ki, Punti Stregoneria, usi di Channel Divinity, Dadi Superiorità… quelli configurati nel riquadro "Risorse" della scheda, con +/−), risorse a usi limitati (+/−), consumabili, Dadi Vita, riposo breve e lungo, griglia delle condizioni.
   - **modalità di focus** Combattimento / Esplorazione / Sociale: filtrano le abilità rilevanti e mostrano i due punti di forza e le due debolezze del personaggio in quel contesto.
+- **Descrizione in linea**: su azioni, incantesimi, oggetti dell'inventario, tratti e risorse, l'icona a freccia accanto all'oggetto apre/chiude il testo completo direttamente nel cruscotto — non serve più pubblicarlo in chat solo per rileggerlo.
 
 ### Interazioni
 
@@ -45,7 +47,7 @@ Tutte le azioni passano per l'API di dnd5e (`activity.use()`, `actor.rollSkill()
 - **Click destro su un personaggio** nella barra laterale degli Attori → *Apri il Cruscotto*.
 - Pulsante nella barra del Combat Tracker.
 - Scorciatoia **Shift+D** (modificabile in *Configura Controlli*).
-- Macro: `game.modules.get("dashboard-player").api.open()`. Accetta `{ tab: "combat" | "actions" | "spells" | "rolls" | "changelog" }` e `{ actor }` per mostrare un personaggio specifico (utile al GM). Sono disponibili anche `toggle()` e `close()`.
+- Macro: `game.modules.get("dashboard-player").api.open()`. Accetta `{ tab: "combat" | "actions" | "spells" | "inventory" | "rolls" | "changelog" }` e `{ actor }` per mostrare un personaggio specifico (utile al GM). Sono disponibili anche `toggle()` e `close()`.
 
 ## Impostazioni (per client)
 

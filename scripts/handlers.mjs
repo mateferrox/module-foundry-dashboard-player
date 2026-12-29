@@ -49,6 +49,34 @@ async function postItem(event, target) {
   if ( item ) await item.displayCard();
 }
 
+/** Expand or collapse an item's description inline, instead of requiring a click to post it to chat. */
+function toggleDescription(event, target) {
+  const id = target.closest("[data-item-id]")?.dataset.itemId;
+  if ( !id ) return;
+  if ( this.expandedDescriptions.has(id) ) this.expandedDescriptions.delete(id);
+  else this.expandedDescriptions.add(id);
+  const part = target.closest("[data-application-part]")?.dataset.applicationPart;
+  this.render({ parts: part ? [part] : undefined });
+}
+
+async function toggleEquipped(event, target) {
+  const actor = ownedActor(this);
+  const item = actor && getItem(actor, target);
+  if ( item && ("equipped" in item.system) ) await item.update({ "system.equipped": !item.system.equipped });
+}
+
+/** +/- a class resource pool (Ki, Sorcery Points, Channel Divinity…) configured in the actor's Resources box. */
+async function adjustResource(event, target) {
+  const actor = ownedActor(this);
+  if ( !actor ) return;
+  const key = target.dataset.resource;
+  const resource = actor.system.resources?.[key];
+  if ( !resource ) return;
+  const delta = Number(target.dataset.delta) || 0;
+  const value = Math.clamp((resource.value ?? 0) + delta, 0, resource.max ?? 0);
+  await actor.update({ [`system.resources.${key}.value`]: value });
+}
+
 async function commonAction(event, target) {
   const actor = ownedActor(this);
   const def = COMMON_ACTIONS.find(a => a.id === target.dataset.commonId);
@@ -354,11 +382,11 @@ export async function onComboFieldChange(event) {
 }
 
 export const HANDLERS = {
-  useActivity, useItem, showItem, postItem, commonAction,
+  useActivity, useItem, showItem, postItem, toggleDescription, commonAction,
   rollInitiative, endTurn, panToActor, focusCombatant, deathSave, toggleEconomy,
   spellSlot, endConcentration,
-  rollAbility, rollSave, rollSkill, rollTool, adjustUses, rollHitDie, shortRest, longRest,
-  toggleCondition, removeCondition, toggleInspiration, toggleFilter, setRollMode, openSheet,
+  rollAbility, rollSave, rollSkill, rollTool, adjustUses, adjustResource, rollHitDie, shortRest, longRest,
+  toggleCondition, removeCondition, toggleInspiration, toggleEquipped, toggleFilter, setRollMode, openSheet,
   setMode, toggleForceMode, exitKiosk, enterKiosk,
   comboAdd, comboDelete, comboToggleEdit, comboAddStep, comboDeleteStep, comboMoveStep, comboStepUse
 };

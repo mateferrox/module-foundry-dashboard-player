@@ -441,6 +441,7 @@
 
 .player-dashboard .pd-entry {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem;
   border-radius: var(--pd-radius);
@@ -1297,4 +1298,45 @@ body.pd-kiosk #pause {
 .player-dashboard.pd-kiosk-app .pd-mode-button {
   padding: 0.4rem 1rem;
   font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Inline descriptions (actions, spells, inventory, features) — no need to
+   post to chat just to read what something does.
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-desc-toggle i {
+  transition: transform 120ms ease;
+}
+
+.player-dashboard .pd-desc-toggle.is-active i {
+  transform: rotate(180deg);
+}
+
+.player-dashboard .pd-description {
+  flex-basis: 100%;
+  width: 100%;
+  margin: 0 0.4rem 0.4rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--pd-radius);
+  background: var(--pd-surface-strong);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.player-dashboard .pd-description :is(p, ul, ol):first-child { margin-top: 0; }
+.player-dashboard .pd-description :is(p, ul, ol):last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   Inventory
+   -------------------------------------------------------------------------- */
+
+.player-dashboard .pd-currency {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.player-dashboard .pd-tag-rarity {
+  text-transform: capitalize;
 }

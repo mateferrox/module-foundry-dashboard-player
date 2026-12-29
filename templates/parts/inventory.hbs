@@ -1,0 +1,99 @@
+<section class="tab pd-panel pd-inventory {{tab.cssClass}}" data-group="primary" data-tab="inventory">
+  {{#if actor}}
+
+  <div class="pd-toolbar" role="group" aria-label="{{pdLocalize "PLAYERDASH.Filters.Label"}}">
+    <button type="button" class="pd-chip {{#if inventory.filters.equipped}}is-active{{/if}}" data-action="toggleFilter"
+            data-scope="inventory" data-filter="equipped" aria-pressed="{{inventory.filters.equipped}}">
+      <i class="fa-solid fa-shirt" inert></i> {{pdLocalize "PLAYERDASH.Filters.Equipped"}}
+    </button>
+    {{#if inventory.currency.length}}
+    <span class="pd-currency">
+      {{#each inventory.currency}}
+      {{#if value}}<span class="pd-tag">{{value}} {{abbr}}</span>{{/if}}
+      {{/each}}
+    </span>
+    {{/if}}
+  </div>
+
+  {{#if inventory.encumbrance}}
+  <div class="pd-movement" data-tooltip="{{pdLocalize "PLAYERDASH.Inventory.WeightHint"}}">
+    <span class="pd-movement-label">{{pdLocalize "PLAYERDASH.Inventory.Weight"}}</span>
+    <div class="pd-movement-bar"><span class="pd-movement-fill" style="--pd-pct: {{inventory.encumbrance.pct}}%"></span></div>
+    <span class="pd-movement-text">{{inventory.encumbrance.value}}{{#if inventory.encumbrance.max}}&hairsp;/&hairsp;{{inventory.encumbrance.max}}{{/if}}</span>
+  </div>
+  {{/if}}
+
+  {{#each inventory.groups}}
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize label}}</h3>
+    <ul class="pd-list">
+      {{#each entries}}
+      <li class="pd-entry {{#if (eq ../type "consumable")}}{{#unless usable}}is-unavailable{{/unless}}{{/if}}" data-item-id="{{itemId}}">
+        <button type="button" class="pd-entry-main" data-action="{{#if usable}}useItem{{else}}showItem{{/if}}"
+                {{#if (and (eq ../type "consumable") (not usable))}}disabled{{/if}}>
+          <img src="{{img}}" alt="" class="pd-entry-img">
+          <span class="pd-entry-text">
+            <span class="pd-entry-name">{{name}}{{#unless identified}} <em>({{pdLocalize "PLAYERDASH.Inventory.Unidentified"}})</em>{{/unless}}</span>
+            <span class="pd-entry-meta">
+              {{#if rarity}}<span class="pd-tag pd-tag-rarity">{{pdLocalize rarity}}</span>{{/if}}
+              {{#if attunement}}<span class="pd-tag" data-tooltip="{{pdLocalize attunement}}"><i class="fa-solid fa-sun" inert></i></span>{{/if}}
+              {{#if weight}}<span class="pd-tag">{{weight}} {{pdLocalize "PLAYERDASH.Inventory.WeightAbbr"}}</span>{{/if}}
+            </span>
+          </span>
+          {{#if uses}}<span class="pd-uses {{#if uses.empty}}is-empty{{/if}}">{{uses.value}}/{{uses.max}}</span>{{/if}}
+          {{#if (ne quantity null)}}<span class="pd-uses {{#unless quantity}}is-empty{{/unless}}">×{{quantity}}</span>{{/if}}
+        </button>
+        {{#if equippable}}
+        <button type="button" class="pd-icon-button {{#if equipped}}is-active{{/if}}" data-action="toggleEquipped"
+                aria-pressed="{{equipped}}" data-tooltip="{{pdLocalize "PLAYERDASH.Inventory.ToggleEquipped"}}"
+                aria-label="{{pdLocalize "PLAYERDASH.Inventory.ToggleEquipped"}}"><i class="fa-solid fa-shirt" inert></i></button>
+        {{/if}}
+        <button type="button" class="pd-icon-button pd-desc-toggle {{#if expanded}}is-active{{/if}}" data-action="toggleDescription"
+                aria-expanded="{{expanded}}" data-tooltip="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"
+                aria-label="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"><i class="fa-solid fa-chevron-down" inert></i></button>
+        {{#if expanded}}
+        <div class="pd-description">{{{description}}}</div>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/each}}
+
+  {{#if inventory.isEmpty}}
+  <div class="pd-empty pd-empty-small"><p>{{pdLocalize "PLAYERDASH.Inventory.None"}}</p></div>
+  {{/if}}
+
+  {{#if inventory.features.length}}
+  <section class="pd-group">
+    <h3 class="pd-group-title">{{pdLocalize "PLAYERDASH.Inventory.Features"}}</h3>
+    <ul class="pd-list">
+      {{#each inventory.features}}
+      <li class="pd-entry" data-item-id="{{itemId}}">
+        <button type="button" class="pd-entry-main" data-action="{{#if usable}}useItem{{else}}toggleDescription{{/if}}">
+          <img src="{{img}}" alt="" class="pd-entry-img">
+          <span class="pd-entry-text">
+            <span class="pd-entry-name">{{name}}</span>
+            {{#if source}}<span class="pd-entry-meta"><span class="pd-tag">{{pdLocalize source}}</span></span>{{/if}}
+          </span>
+          {{#if uses}}<span class="pd-uses {{#if uses.empty}}is-empty{{/if}}">{{uses.value}}/{{uses.max}}</span>{{/if}}
+        </button>
+        <button type="button" class="pd-icon-button pd-desc-toggle {{#if expanded}}is-active{{/if}}" data-action="toggleDescription"
+                aria-expanded="{{expanded}}" data-tooltip="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"
+                aria-label="{{pdLocalize "PLAYERDASH.Actions.ToggleDescription"}}"><i class="fa-solid fa-chevron-down" inert></i></button>
+        {{#if expanded}}
+        <div class="pd-description">{{{description}}}</div>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/if}}
+
+  {{else}}
+  <div class="pd-empty">
+    <i class="fa-solid fa-sack" inert></i>
+    <p>{{pdLocalize "PLAYERDASH.Inventory.None"}}</p>
+  </div>
+  {{/if}}
+</section>

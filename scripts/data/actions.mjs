@@ -1,4 +1,5 @@
 import { ACTIVATION_GROUPS } from "../constants.mjs";
+import { enrichDescription } from "./description.mjs";
 import { usesData } from "./utils.mjs";
 
 const EXCLUDED_ITEM_TYPES = new Set(["spell", "class", "subclass", "background", "race", "species", "container", "loot"]);
@@ -35,8 +36,9 @@ function describeActivity(activity) {
  * Collect usable activities from the actor's items, grouped by activation type.
  * @param {Actor} actor
  * @param {{equipped: boolean, available: boolean}} filters
+ * @param {Set<string>} [expanded]  Ids of items whose description is shown inline instead of posted to chat.
  */
-export function prepareActions(actor, filters) {
+export async function prepareActions(actor, filters, expanded=new Set()) {
   const groups = Object.fromEntries(ACTIVATION_GROUPS.map(g => [g, []]));
   const items = actor.items.contents
     .filter(i => !EXCLUDED_ITEM_TYPES.has(i.type) && i.system.activities?.size)
@@ -47,6 +49,8 @@ export function prepareActions(actor, filters) {
     const equipped = !equippable || !!item.system.equipped;
     if ( filters.equipped && !equipped ) continue;
 
+    const isExpanded = expanded.has(item.id);
+    const description = isExpanded ? await enrichDescription(item) : null;
     const activities = item.system.activities.filter(a => ("activation" in a) && !a.isHidden);
     for ( const activity of activities ) {
       const uses = usesData(activity.uses?.max ? activity.uses : item.system.uses);
@@ -63,6 +67,8 @@ export function prepareActions(actor, filters) {
         quantity,
         uses,
         unavailable,
+        expanded: isExpanded,
+        description,
         ...describeActivity(activity)
       });
     }
